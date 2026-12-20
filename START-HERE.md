@@ -6,7 +6,7 @@ skeleton is in `cli/` and `src/`, and the kit every project receives is in `kit/
 ## Open it
 
 ```powershell
-cd $HOME\Documents\mamac
+cd <this folder>   # e.g. cd $HOME\Downloads\mamac (move it anywhere you like first)
 npm install
 npm test
 claude            # or: opencode
@@ -30,8 +30,8 @@ Both tools read `AGENTS.md` automatically (Claude Code through `CLAUDE.md`, whic
 ## Try what already works
 
 ```powershell
-node cli/index.mjs init $HOME\Documents\mamac-playground   # stamps the kit into a new folder and builds configs
-node cli/index.mjs doctor $HOME\Documents\mamac-playground
+node cli/index.mjs init ..\mamac-playground   # stamps the kit into a new folder and builds configs
+node cli/index.mjs doctor ..\mamac-playground
 ```
 
 Open that playground folder in Claude Code or OpenCode: the agents, skills and permissions are already generated for

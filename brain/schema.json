@@ -1,0 +1,81 @@
+{
+  "$comment": "The mamac-brain layout that `mamac setup` (v0.2) creates in Notion through Notion's MCP server. Property types follow Notion's database property types. Only the IDs of what is created are stored, in mamac/mamac.lock and the user's mamac config.",
+  "version": 1,
+  "root": {
+    "title": "mamac brain",
+    "icon": "🧠"
+  },
+  "pages": [
+    {
+      "key": "identity",
+      "title": "Identity",
+      "sections": ["Who I am", "How I work", "Experience", "Interests", "Links", "Working style (summary for agents)"],
+      "writtenBy": "the user's answers in /mamac-onboard; the Lead drafts, the user approves"
+    },
+    {
+      "key": "global_rules",
+      "title": "Global rules",
+      "properties": { "Version": "number" },
+      "sections": ["Non-negotiables", "Defaults", "Stack preferences", "Never do"],
+      "writtenBy": "proposals from /mamac-rules and approved lessons; the user approves"
+    },
+    {
+      "key": "blueprint",
+      "title": "Blueprint",
+      "children": ["Agents", "Skills", "Templates", "Models", "Permissions"],
+      "writtenBy": "mamac setup (copied from the kit); later edits through /mamac-agent, /mamac-models, /mamac-rules"
+    }
+  ],
+  "databases": [
+    {
+      "key": "projects",
+      "title": "Projects",
+      "properties": {
+        "Name": "title",
+        "Status": { "select": ["idea", "active", "paused", "shipped", "archived"] },
+        "Repo path": "rich_text",
+        "Stack": "multi_select",
+        "Description": "rich_text",
+        "Last session": "rich_text",
+        "Updated": "last_edited_time"
+      }
+    },
+    {
+      "key": "tasks",
+      "title": "Tasks",
+      "properties": {
+        "Task": "title",
+        "ID": "rich_text",
+        "Project": { "relation": "projects" },
+        "Status": { "select": ["planned", "ready", "in progress", "review", "qa", "done", "blocked"] },
+        "Owner agent": "select",
+        "Attempts": "number",
+        "Branch": "rich_text"
+      }
+    },
+    {
+      "key": "sessions",
+      "title": "Sessions",
+      "properties": {
+        "Summary": "title",
+        "Date": "date",
+        "Project": { "relation": "projects" },
+        "Harness": { "select": ["claude-code", "opencode"] },
+        "Models": "multi_select",
+        "Done": "rich_text",
+        "Next": "rich_text"
+      }
+    },
+    {
+      "key": "lessons",
+      "title": "Lessons",
+      "properties": {
+        "Lesson": "title",
+        "Project": { "relation": "projects" },
+        "Status": { "select": ["proposed", "approved", "rejected", "promoted"] },
+        "Scope": { "select": ["project", "global", "agent"] },
+        "Agent": "select"
+      }
+    }
+  ]
+}

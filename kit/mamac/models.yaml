@@ -1,0 +1,39 @@
+# The models each tool offers, described by traits. Agents never name a model: the resolver matches each agent's
+# `needs` against this catalog, per tool. Traits:
+#   reasoning: low | medium | high      context: short | medium | long
+#   speed:     slow | medium | fast     cost:    low | medium | high
+# Change models by editing this file (or ask: /mamac-models), then `mamac build`.
+
+claude-code:
+  # Claude Code accepts aliases. When Claude Code runs on another provider (for example an OpenCode Go key through the
+  # OpenCode console gateway), the aliases point at that provider's models.
+  - id: opus
+    reasoning: high
+    context: long
+    speed: slow
+    cost: high
+  - id: sonnet
+    reasoning: high
+    context: long
+    speed: medium
+    cost: medium
+  - id: haiku
+    reasoning: medium
+    context: medium
+    speed: fast
+    cost: low
+
+opencode:
+  # Fill from `opencode models` (ids look like provider/model). Until then, OpenCode agents use your session's model.
+  # Example shape:
+  # - id: opencode-go/<strong-model>
+  #   reasoning: high
+  #   context: long
+  #   speed: medium
+  #   cost: medium
+  # - id: opencode-go/<flash-model>
+  #   reasoning: medium
+  #   context: long
+  #   speed: fast
+  #   cost: low
+  []

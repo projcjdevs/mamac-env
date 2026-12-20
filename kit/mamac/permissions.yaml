@@ -1,0 +1,51 @@
+# What agents may do without asking, must ask for, and may never do. `mamac build` turns this into Claude Code's
+# .claude/settings.json and OpenCode's opencode.jsonc. Patterns ending in * match a command prefix.
+# The strongest guardrail is a credential that doesn't exist: keep production keys off this machine.
+
+allow:
+  bash:
+    - "npm test*"
+    - "npm run *"
+    - "pnpm test*"
+    - "pnpm run *"
+    - "node scripts/*"
+    - "git status*"
+    - "git diff*"
+    - "git log*"
+    - "git add*"
+    - "git commit*"
+    - "git worktree*"
+    - "git branch*"
+    - "git checkout*"
+    - "git merge*"
+    - "ls*"
+    - "cat*"
+  web: true
+
+ask:
+  bash:
+    - "npm install*"
+    - "npm i *"
+    - "pnpm add*"
+    - "pip install*"
+    - "git push*"
+    - "npx prisma migrate*"
+    - "npx drizzle-kit push*"
+    - "docker *"
+  edit:
+    - ".github/workflows/**"
+    - "package.json"
+
+deny:
+  read:
+    - ".env"
+    - ".env.*"
+    - "secrets/**"
+    - "**/*.pem"
+    - "**/*.key"
+  bash:
+    - "rm -rf*"
+    - "git push --force*"
+    - "git push -f*"
+    - "git reset --hard*"
+    - "git clean -f*"

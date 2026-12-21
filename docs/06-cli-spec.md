@@ -1,18 +1,18 @@
 # 6. CLI specification
 
-Package `mamac` on npm (check the name; fallbacks `create-mamac` or a scoped name). Node 22+. Run with
-`npx mamac@latest <command>`; nothing is installed globally.
+Package `mamac` on npm (name free on 2026-12-21, D-033). Node 22+. Run with `npx mamac@next <command>` during the
+alphas, `npx mamac` from 1.0, or install globally. Statuses below are build stages from docs/08.
 
 | Command | Status | Reads | Writes |
 |---|---|---|---|
-| `mamac setup` | v0.2 (v0.1: installs the global skill only) | the kit | `~/.claude/skills/mamac/`, `~/.config/opencode/commands/mamac.md`; then Notion sign-in, brain create/find, onboarding |
-| `mamac init [dir]` | **v0.1 working** | `kit/` | the project folder, `mamac/mamac.lock`, then runs `build` |
-| `mamac build [dir]` | **v0.1 working** | `mamac/agents`, `models.yaml`, `permissions.yaml`, `.claude/skills` | all GENERATED files for every adapter |
-| `mamac doctor [dir]` | **v0.1 working** | the machine and the project | a checklist: node, git, claude, opencode, generated files in sync, unresolved models |
-| `mamac connect` | v0.2 | browser OAuth to Notion | brain found or created, project row, IDs in `mamac.lock` |
-| `mamac sync rules\|blueprint\|push` | v0.3 | Notion (pull) / repo (push) | managed AGENTS.md section, `~/.claude/CLAUDE.md` block, `mamac/` from Blueprint; Sessions, Tasks, Lessons rows |
-| `mamac upgrade` | v0.4 | the newest kit | updated kit files, rebuilt configs, a diff of masters the user changed; never touches `docs/`, `tasks/`, `src/` |
-| `mamac models` | v0.3 | `models.yaml`, `opencode models` | the resolution table; catalog refresh |
+| `mamac setup` | global skill working; Notion registration in stage 2 | the kit | `~/.claude/skills/mamac/`, `~/.config/opencode/commands/mamac.md`, the Notion MCP server in both tools (URL only, D-025); then tells you to run `/mamac-onboard` |
+| `mamac init [dir]` | **working** | `kit/` | the project folder, `mamac/mamac.lock`, then runs `build` |
+| `mamac build [dir] [--explain]` | **working** | `mamac/agents`, `models.yaml`, `permissions.yaml`, `.claude/skills` | all GENERATED files for every adapter |
+| `mamac doctor [dir]` | **working**; more checks in stage 1 | the machine and the project | a checklist: node, git, claude, opencode, provider, generated files in sync, unresolved models, rule budget, test-runner exclude |
+| `mamac sync rules\|blueprint\|push` | stage 3 | Notion (pull) / repo (push) | managed AGENTS.md section, `~/.claude/CLAUDE.md` block, `mamac/` from Blueprint; Sessions, Tasks, Lessons rows |
+| `mamac upgrade` | stage 4 | the newest kit | updated kit files, rebuilt configs, a diff of masters the user changed; never touches `docs/`, `tasks/`, `src/` |
+| `mamac models` | stage 3 | `models.yaml`, `opencode models` | the resolution table (same as `build --explain`) |
+| `mamac pause [--off]` | stage 4 | | a pause flag that blocks dispatch and edits (kill switch) |
 
 Rules for every command: idempotent; never deletes user files; prints what it wrote; exit code 0 on success, 1 on
 failure, 2 on "needs the user" (for example an approval).

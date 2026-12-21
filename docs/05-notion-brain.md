@@ -32,13 +32,20 @@ One page per person, not one per project. It is the master copy of the blueprint
 
 ## Connecting (no API key)
 
-The CLI connects to Notion's own MCP server (`https://mcp.notion.com/mcp`) with OAuth (PKCE, dynamic client
-registration), the same way Claude Code and OpenCode do. It stores only page and database IDs in `mamac.lock`; the
-sign-in token stays in the user's config folder, never in a project. Both tools get the Notion MCP server in their
-config and each asks the user to sign in once.
+**The CLI never talks to Notion (D-025).** `mamac setup` registers Notion's own MCP server
+(`https://mcp.notion.com/mcp`) in Claude Code and OpenCode at user level. Each tool then runs its own OAuth sign-in the
+first time it's used (in Claude Code through `/mcp`; in OpenCode it prompts, or `opencode mcp auth notion`). The tools
+keep the tokens; mamac never sees one.
 
-Alternatives for users who prefer them: duplicate a public mamac-brain template and run `mamac connect` to find it; or
-skip Notion entirely (everything then stays in the repo; `mamac connect` adds it later).
+Everything in Notion is done by the Lead in a session, through skills:
+
+- `/mamac-onboard` creates (or finds) mamac-brain from `brain/schema.json`, re-reads what it created and checks it
+  against the schema, then stores the page and database IDs in the user config folder (`~/.config/mamac/brain.json`;
+  `%APPDATA%\mamac\brain.json` on Windows).
+- A project's `mamac/mamac.lock` holds only that project's Projects row ID.
+
+Alternatives: duplicate the public mamac-brain template (from 1.0) and let `/mamac-onboard` find it; or skip Notion
+entirely (D-011): everything stays in the repo, and `/mamac-onboard` adds Notion later.
 
 ## Related prior art
 

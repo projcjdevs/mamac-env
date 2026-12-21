@@ -8,7 +8,7 @@ mamac-brain (Notion)      knows you and every project: identity, global rules, b
         │  pull: blueprint, rules (versioned)        push: session summary, statuses, lessons
         ▼
 mamac kit (npm + CLI)     the defaults and the engine: master agents, skills, scripts, templates,
-                          model catalog, permissions; commands setup/init/build/doctor/connect/sync/upgrade
+                          model catalog, permissions; commands setup/init/build/doctor/models/sync/upgrade/pause
         │  init / build
         ▼
 your project (git repo)   where agents work: AGENTS.md (+ CLAUDE.md → @AGENTS.md), docs/, tasks/,
@@ -49,7 +49,8 @@ opencode.jsonc             GENERATED (permissions + Notion MCP)
 docs/                      PRODUCT_SPEC, SYSTEM_ARCHITECTURE, DATABASE_SCHEMA, API_SPEC, DECISIONS (Lead/Architect write)
 tasks/T-xxx-*.md           one contract per task, status in the header; tasks/results/; BOARD.md GENERATED
 .agent-state/              CURRENT_STATE, HANDOFF, LESSONS-proposed, ACTIVE_TASK (Lead writes; committed: audit trail)
-scripts/*.mjs              verify, check-scope, worktree, qa-pack (Node, so they run on Windows, WSL, macOS, Linux)
+scripts/*.mjs              verify, check-scope, worktree, qa-pack, qa-run (Node, so they run on Windows, WSL, macOS, Linux)
+.claude/worktrees/<id>/    one worktree per running task, gitignored, removed after merge (D-028)
 ```
 
 ## The CLI inside
@@ -60,17 +61,23 @@ cli/index.mjs → src/commands/<command>.mjs → src/core/
                                               resolve-models.mjs  traits → model id per tool (pure, tested)
                                               adapters/claude-code.mjs, adapters/opencode.mjs  data → files
                                               system.mjs          tool detection, git
-                                              notion.mjs          (v0.2) OAuth to mcp.notion.com, brain create/find
+                                              (no Notion code: Notion is reached only by skills in a session, D-025)
 ```
 
 `build` is the heart: for every master agent and every adapter, resolve the model, render the tool's file, add the
 GENERATED header. Adding a harness later means adding one adapter.
 
-### Build on rulesync? (decision pending a spike)
+### Why not rulesync (D-026)
 
-rulesync (MIT, npm) already generates rules, subagents, skills, commands, hooks and permissions for Claude Code and
-OpenCode from one `.rulesync/` source. A v0.1 spike decides whether `mamac build` renders `.rulesync/` and calls it, or
-keeps its own two adapters. See `docs/07-landscape.md` and D-020 in `docs/09-decisions.md`.
+rulesync (MIT, npm) generates rules, subagents, skills, commands, hooks and permissions for Claude Code and OpenCode
+from one source. mamac keeps its own two small adapters instead: rulesync can't route a model per agent by traits, and
+mamac must fix format drift itself the day it happens.
+
+### Provider profiles (D-029)
+
+`models.yaml` can hold a catalog per tool and provider, such as `claude-code@opencode-go`. `build` detects the provider
+behind Claude Code from `ANTHROPIC_BASE_URL` (environment or `~/.claude/settings.json`) and uses that catalog, falling
+back to plain `claude-code`. `MAMAC_CLAUDE_PROVIDER` overrides. `mamac build --explain` prints the provider.
 
 ## Model resolution
 

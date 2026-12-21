@@ -35,3 +35,19 @@ describe('resolveModel', () => {
     expect(resolveModel({ reasoning: 'high', context: 'long' }, cat).id).toBe('b');
   });
 });
+
+import { pickCatalogs } from '../src/core/resolve-models.mjs';
+import { claudeProvider } from '../src/core/system.mjs';
+
+describe('provider profiles', () => {
+  const models = { 'claude-code': [{ id: 'opus' }], 'claude-code@opencode-go': [{ id: 'haiku' }], opencode: [] };
+  it('prefers the provider-specific catalog', () => {
+    expect(pickCatalogs(models, { 'claude-code': 'opencode-go' })['claude-code'][0].id).toBe('haiku');
+    expect(pickCatalogs(models, { 'claude-code': 'anthropic' })['claude-code'][0].id).toBe('opus');
+  });
+  it('detects OpenCode Go behind Claude Code', () => {
+    expect(claudeProvider({ ANTHROPIC_BASE_URL: 'https://opencode.ai/inference/go/anthropic' }, '/nonexistent')).toBe('opencode-go');
+    expect(claudeProvider({}, '/nonexistent')).toBe('anthropic');
+    expect(claudeProvider({ MAMAC_CLAUDE_PROVIDER: 'opencode' }, '/nonexistent')).toBe('opencode');
+  });
+});

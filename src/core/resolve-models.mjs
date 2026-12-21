@@ -42,12 +42,29 @@ export const resolveModel = (needs = {}, catalog = []) => {
   return { id: best.id, why: `${best.reasoning} reasoning, ${best.context} context, ${best.speed} speed, ${best.cost} cost` };
 };
 
-/** Resolve every agent for every tool in the catalog. */
-export const resolveAll = (agents, models) => {
+export const TOOLS = ['claude-code', 'opencode'];
+
+/**
+ * Pick each tool's catalog. A catalog may be specific to the provider behind the tool, written `<tool>@<provider>`
+ * (for example `claude-code@opencode-go`, where Claude Code's opus/sonnet/haiku aliases point at Go models). The
+ * provider-specific catalog wins; the plain `<tool>` catalog is the fallback. (D-029)
+ * @param {Record<string, any[]>} models  models.yaml
+ * @param {Record<string, string>} providers  detected provider per tool, e.g. { 'claude-code': 'opencode-go' }
+ */
+export const pickCatalogs = (models = {}, providers = {}) =>
+  Object.fromEntries(
+    TOOLS.map((tool) => {
+      const specific = providers[tool] && models[`${tool}@${providers[tool]}`];
+      return [tool, Array.isArray(specific) ? specific : (models[tool] ?? [])];
+    }),
+  );
+
+/** Resolve every agent for every tool. `catalogs` comes from pickCatalogs. */
+export const resolveAll = (agents, catalogs) => {
   const out = {};
   for (const a of agents) {
     out[a.id] = {};
-    for (const tool of Object.keys(models ?? {})) out[a.id][tool] = resolveModel(a.needs, models[tool]);
+    for (const tool of Object.keys(catalogs ?? {})) out[a.id][tool] = resolveModel(a.needs, catalogs[tool]);
   }
   return out;
 };

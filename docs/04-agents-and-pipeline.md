@@ -40,16 +40,18 @@ the folder, so it works in every tool.
    users, scope, architecture, stack, milestones, risks). The user approves it once.
 3. **Contracts**: for the current milestone the Lead + Architect write task contracts from `templates/contract.md`.
    Contracts are agent-to-agent paperwork; the user does not have to read them.
-4. **Dispatch**: `scripts/worktree.mjs create T-012` makes a worktree and branch per task; the Lead sets
-   `.agent-state/ACTIVE_TASK` there and launches the right agent. Independent tasks run in parallel (two to four is
-   the sweet spot).
+4. **Dispatch**: `scripts/worktree.mjs create T-012` makes a worktree at `.claude/worktrees/T-012/` on branch
+   `task/T-012`, copies the contract in and sets `.agent-state/ACTIVE_TASK` there; the Lead launches the right agent
+   with that path. Independent tasks run in parallel: two by default, up to four in full mode (D-031).
 5. **Build**: the agent works inside its Write scope (enforced by the scope hook) and step limit, and writes
    `tasks/results/T-012.md`.
 6. **Verify**: `scripts/verify.mjs` runs lint, types and tests. Failures go back to the agent; after the retry limit the
    attempt counts; after max attempts the task is BLOCKED and waits for the user.
 7. **Review**: read-only reviewers check scope, tests and safety.
 8. **QA**: clean room, against acceptance criteria and the ship checklist.
-9. **Integrate**: `scripts/worktree.mjs merge T-012` merges and re-verifies on main; the Integrator only handles
+9. **Integrate**: `scripts/worktree.mjs merge T-012` first checks that every file the branch changed is inside the
+   contract's Write scope (this catches writes made through the shell, which the edit hook can't see), then merges and
+   re-verifies on main; the Integrator only handles
    conflicts.
 10. **End** (`/mamac-end` or at checkpoints): CURRENT_STATE and HANDOFF updated; one Sessions row, task statuses and
     proposed lessons pushed to Notion.

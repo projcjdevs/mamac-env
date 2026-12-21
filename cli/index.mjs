@@ -30,12 +30,13 @@ program
 
 program
   .command('setup')
-  .description('One-time setup: install the global /mamac skill for both tools (Notion sign-in arrives in v0.2)')
+  .description('One-time setup: install the global /mamac skill for both tools and register Notion in both (stage 2)')
   .action(() => setup());
 
-program.command('connect').description('Sign in to Notion and connect the brain (v0.2)').action(() => notYet('connect', 'v0.2'));
-program.command('sync [what]').description('Sync rules, blueprint and sessions with Notion (v0.3)').action(() => notYet('sync', 'v0.3'));
-program.command('upgrade').description('Update the kit in a project (v0.4)').action(() => notYet('upgrade', 'v0.4'));
+program.command('sync [what]').description('Sync rules, blueprint and sessions with Notion (stage 3)').action(() => notYet('sync', 'stage 3'));
+program.command('models').description('Show how agent traits resolve to models in each tool (stage 3; build --explain works now)').action(() => notYet('models', 'stage 3'));
+program.command('pause').description('Kill switch: block dispatch and edits (stage 4)').action(() => notYet('pause', 'stage 4'));
+program.command('upgrade').description('Update the kit in a project (stage 4)').action(() => notYet('upgrade', 'stage 4'));
 
 program.parseAsync().catch((err) => {
   console.error(`mamac: ${err.message}`);

@@ -40,9 +40,10 @@ budget:
 5. **A governed learning loop.** Lessons are proposals until approved, then versioned into global rules.
 6. **Budget-first defaults** that work on a $10 OpenCode Go plan.
 
-## Strategy: build on, don't rebuild
+## Strategy: thin, on open standards (decided in the final review)
 
-- **Spike rulesync as the generator** behind `mamac build` (D-020). Keep mamac's own resolver and enforcement on top.
-- **Evaluate Lore as the memory layer** (Q-03), or adopt its database shape so a later switch is cheap.
+- **Own small adapters, not rulesync** (D-026): rulesync can't route models per agent by traits, and mamac must fix
+  format drift itself.
+- **Own brain, not Lore** (D-027): Lore has no OpenCode hooks and no blueprint; database names stay close to Lore's.
 - **Use open standards**: AGENTS.md, Agent Skills (`SKILL.md`), MCP.
 - **Learn from BMAD's role prompts** for agent instructions, crediting it, without copying its workflow wholesale.

@@ -19,10 +19,12 @@ Every session:
    `mamac/templates/plan.md`. Ask for approval once.
 4. After approval, split the current milestone into contracts from `mamac/templates/contract.md`. Give each a Write
    scope that does not overlap another running task.
-5. For each contract: `node scripts/worktree.mjs create <id>`, write the id to `.agent-state/ACTIVE_TASK` inside that
-   worktree, and dispatch the agent named in `owner`. Run independent tasks in parallel (two to four at once).
-6. After each result: `node scripts/verify.mjs --task <id>`, then the reviewers, then `node scripts/qa-pack.mjs <id>`
-   and the QA agent in that folder, then `node scripts/worktree.mjs merge <id>`.
+5. For each contract: `node scripts/worktree.mjs create <id>` (it copies the contract and sets `.agent-state/ACTIVE_TASK`
+   inside that worktree), then dispatch the agent named in `owner`, telling it the worktree's absolute path: it must
+   read and edit only there. Run independent tasks in parallel: two at once by default, up to four only in full mode.
+6. After each result: `node scripts/verify.mjs --task <id>`, then the reviewers, then `node scripts/qa-run.mjs <id>`
+   (clean-room QA in a separate session), then `node scripts/worktree.mjs merge <id>` (scope check, merge, removes
+   the worktree, verifies main).
 7. Stop and ask the user only for: plan approval, actions on the ask list, a BLOCKED task (attempts used up), and the
    end-of-milestone report.
 8. At the end (or every checkpoint): update CURRENT_STATE.md and HANDOFF.md, push one Sessions row, task statuses and

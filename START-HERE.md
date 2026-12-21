@@ -1,41 +1,48 @@
 # Start here (for Charles)
 
-This folder is the official home of **mamac**. Everything we designed in the planning chat is in `docs/`, the CLI
-skeleton is in `cli/` and `src/`, and the kit every project receives is in `kit/`.
+This folder is the official home of **mamac**. The design is final: every decision is in `docs/09-decisions.md`,
+and `docs/11-open-questions.md` has none left. The build plan is `docs/08-roadmap.md` (five stages to 1.0).
 
 ## Open it
 
 ```powershell
-cd <this folder>   # e.g. cd $HOME\Downloads\mamac (move it anywhere you like first)
-npm install
-npm test
-claude            # or: opencode
+cd $HOME\Documents\mamac
+claude            # then paste the prompt from KICKOFF.md
 ```
 
 Both tools read `AGENTS.md` automatically (Claude Code through `CLAUDE.md`, which imports it).
 
-## Your first prompt
+## What you need to have or do
 
-> Read AGENTS.md, .agent-state/HANDOFF.md and docs/08-roadmap.md. Tell me in five lines what mamac is, what state the
-> repo is in, and what the first task of milestone v0.1 is. Then propose a plan for that task and wait for my yes.
+| Item | When | Notes |
+|---|---|---|
+| Node 22+, git | now | `node --version`; install from nodejs.org if older |
+| Claude Code, on your OpenCode Go key | now | `npx @opencode/console setup claude-code --go` |
+| OpenCode (optional but recommended) | now | to check the OpenCode side in stage 1 |
+| GitHub account, an empty private repo `mamac` | stage 1 | Claude Code pushes once you've created it |
+| npm account with 2FA | stage 1 | you run the first `npm publish --tag next` yourself; after that GitHub Actions publishes with no token |
+| Your Notion workspace | stage 2 | you sign in through Claude Code's own Notion window; mamac never sees a token |
+| Your full name for the license | stage 1 | for `LICENSE` and `package.json` |
+| One real small project | stage 5 | the acceptance run |
+| Time | throughout | about eight to ten weeks part-time |
 
 ## What to read yourself (20 minutes)
 
 1. `docs/01-vision.md`: what mamac is and the principles.
-2. `docs/02-how-it-works.md`: the user's journey, set up once, then `/mamac` in any folder.
-3. `docs/07-landscape.md`: what already exists (rulesync, Notion's Lore, BMAD) and mamac's edge.
-4. `docs/08-roadmap.md`: what gets built, in order.
-5. `docs/09-decisions.md`: every decision from the planning chat, with reasons.
+2. `docs/02-how-it-works.md`: set up once, then `/mamac` in any folder.
+3. `docs/07-landscape.md`: what already exists and mamac's edge.
+4. `docs/09-decisions.md`, the final review at the end: what was settled and why.
+5. `docs/13-deployment.md`: how it ships (npm, GitHub Actions, nothing hosted).
 
 ## Try what already works
 
 ```powershell
-node cli/index.mjs init ..\mamac-playground   # stamps the kit into a new folder and builds configs
+npm install
+npm test
+node cli/index.mjs init ..\mamac-playground
+node cli/index.mjs build ..\mamac-playground --explain
 node cli/index.mjs doctor ..\mamac-playground
 ```
-
-Open that playground folder in Claude Code or OpenCode: the agents, skills and permissions are already generated for
-both. Notion sign-in, `setup` and `sync` are stubs until milestone v0.2.
 
 ## Related
 

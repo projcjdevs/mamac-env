@@ -1,6 +1,9 @@
 # What agents may do without asking, must ask for, and may never do. `mamac build` turns this into Claude Code's
 # .claude/settings.json and OpenCode's opencode.jsonc. Patterns ending in * match a command prefix.
-# The strongest guardrail is a credential that doesn't exist: keep production keys off this machine.
+# Claude Code already allows its read-only commands (ls, cat, grep...). `cat` is deliberately not allowed here, so in
+# OpenCode `cat .env` asks instead of slipping past the read deny rule.
+# Rules match command text, so a script can still do anything its author could. Two real guards back them up: the
+# branch scope check at merge (scripts/worktree.mjs check) and keeping production keys off this machine.
 
 allow:
   bash:
@@ -16,14 +19,14 @@ allow:
     - "git commit*"
     - "git worktree*"
     - "git branch*"
-    - "git checkout*"
     - "git merge*"
     - "ls*"
-    - "cat*"
   web: true
 
 ask:
   bash:
+    - "git checkout*"
+    - "git switch*"
     - "npm install*"
     - "npm i *"
     - "pnpm add*"

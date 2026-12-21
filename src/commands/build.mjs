@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { readProject, readLock, writeLock, KIT_VERSION } from '../core/kit.mjs';
-import { resolveAll } from '../core/resolve-models.mjs';
+import { pickCatalogs, resolveAll } from '../core/resolve-models.mjs';
+import { detectProviders } from '../core/system.mjs';
 import { claudeCode } from '../core/adapters/claude-code.mjs';
 import { opencode } from '../core/adapters/opencode.mjs';
 
@@ -9,11 +10,11 @@ import { opencode } from '../core/adapters/opencode.mjs';
 export const ADAPTERS = { 'claude-code': claudeCode, opencode };
 
 /** Render all generated files for a project, without writing (used by build and by doctor's freshness check). */
-export const render = (dir) => {
+export const render = (dir, providers = detectProviders()) => {
   const project = readProject(dir);
-  const resolved = resolveAll(project.agents, project.models);
+  const resolved = resolveAll(project.agents, pickCatalogs(project.models, providers));
   const files = Object.values(ADAPTERS).flatMap((adapter) => adapter({ ...project, resolved }));
-  return { project, resolved, files };
+  return { project, resolved, files, providers };
 };
 
 export const explainTable = (project, resolved) => {
@@ -31,7 +32,7 @@ export const explainTable = (project, resolved) => {
 
 export const build = async (dir = '.', opts = {}) => {
   const root = path.resolve(dir);
-  const { project, resolved, files } = render(root);
+  const { project, resolved, files, providers } = render(root);
   for (const f of files) {
     const target = path.join(root, f.path);
     fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -45,6 +46,6 @@ export const build = async (dir = '.', opts = {}) => {
     Object.entries(byTool).filter(([, v]) => !v.id).map(([tool]) => `${id} (${tool})`),
   );
   if (unresolved.length) console.log(`  using the session's model for: ${unresolved.length} agent/tool pairs (fill mamac/models.yaml; see mamac build --explain)`);
-  if (opts.explain) console.log(`\n${explainTable(project, resolved)}`);
+  if (opts.explain) console.log(`\nClaude Code provider: ${providers['claude-code']}\n\n${explainTable(project, resolved)}`);
   return files;
 };

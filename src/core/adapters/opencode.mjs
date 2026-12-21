@@ -22,6 +22,9 @@ export const agentRules = (tools = []) => {
   if (!tools.includes('edit') && !tools.includes('write')) rules.push(rule('edit', '*', 'deny'));
   if (!tools.includes('bash')) rules.push(rule('shell', '*', 'deny'));
   if (!tools.includes('web')) rules.push(rule('webfetch', '*', 'deny'), rule('websearch', '*', 'deny'));
+  // only the Lead talks to Notion (D-009); actions accept wildcards, so this catches the Notion MCP tools whatever
+  // their exact names (D-040)
+  if (!tools.includes('notion')) rules.push(rule('*notion*', '*', 'deny'));
   return rules;
 };
 

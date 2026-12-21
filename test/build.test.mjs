@@ -107,3 +107,52 @@ describe('check-scope', () => {
     fs.rmSync(path.join(dir, '.agent-state', 'ACTIVE_TASK'));
   });
 });
+
+describe('worktrees and the merge scope check', () => {
+  const sh = (cmd, args, cwd = dir) => spawnSync(cmd, args, { cwd, encoding: 'utf8' });
+  const gitc = (...a) => sh('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a]);
+
+  it('judges a worktree edit by that worktree, and catches out-of-scope files at merge', () => {
+    fs.writeFileSync(path.join(dir, 'tasks', 'T-002-ui.md'), '---\nid: T-002\n---\n## Write scope\n- src/ui/**\n');
+    expect(gitc('add', '-A').status).toBe(0);
+    expect(gitc('commit', '-qm', 'base').status).toBe(0);
+
+    const create = sh(process.execPath, ['scripts/worktree.mjs', 'create', 'T-002']);
+    expect(create.status, create.stderr).toBe(0);
+    const wt = path.join(dir, '.claude', 'worktrees', 'T-002');
+    expect(fs.readFileSync(path.join(wt, '.agent-state', 'ACTIVE_TASK'), 'utf8').trim()).toBe('T-002');
+
+    // a subagent launched from the MAIN session edits files in the worktree
+    const guard = (file) =>
+      spawnSync(process.execPath, [path.join(dir, 'scripts/check-scope.mjs')], {
+        cwd: dir,
+        input: JSON.stringify({ tool_input: { file_path: file } }),
+        env: { ...process.env, CLAUDE_PROJECT_DIR: dir },
+        encoding: 'utf8',
+      }).status;
+    expect(guard(path.join(wt, 'src/ui/App.tsx'))).toBe(0);
+    expect(guard(path.join(wt, 'src/api/x.ts'))).toBe(2);
+    expect(guard(path.join(os.tmpdir(), 'elsewhere.txt'))).toBe(2);
+
+    // a shell command writes outside the scope: only the merge check can see it
+    fs.mkdirSync(path.join(wt, 'src/ui'), { recursive: true });
+    fs.mkdirSync(path.join(wt, 'src/api'), { recursive: true });
+    fs.writeFileSync(path.join(wt, 'src/ui/App.tsx'), 'export {}\n');
+    fs.writeFileSync(path.join(wt, 'src/api/sneaky.ts'), 'export {}\n');
+    const c = (...a) => sh('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], wt);
+    expect(c('add', '-A').status).toBe(0);
+    expect(c('commit', '-qm', 'work').status).toBe(0);
+
+    const bad = sh(process.execPath, ['scripts/worktree.mjs', 'check', 'T-002']);
+    expect(bad.status).toBe(4);
+    expect(bad.stderr).toMatch(/src\/api\/sneaky\.ts/);
+    expect(bad.stderr).not.toMatch(/App\.tsx/);
+
+    expect(c('rm', '-q', 'src/api/sneaky.ts').status).toBe(0);
+    expect(c('commit', '-qm', 'fix').status).toBe(0);
+    const good = sh(process.execPath, ['scripts/worktree.mjs', 'check', 'T-002']);
+    expect(good.status, good.stderr).toBe(0);
+    sh('git', ['worktree', 'remove', '--force', wt]);
+    fs.rmSync(path.dirname(wt), { recursive: true, force: true });
+  });
+});

@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { KIT_DIR } from '../core/kit.mjs';
 
-// v0.1: installs the global /mamac entry point for both tools. v0.2 adds Notion sign-in, brain creation and onboarding.
+// Installs the global /mamac entry point for both tools. Stage 2 adds registering Notion's MCP server in both (D-025).
 export const setup = async () => {
   const home = os.homedir();
   const skillSrc = path.join(KIT_DIR, '.claude', 'skills', 'mamac');
@@ -20,5 +20,5 @@ export const setup = async () => {
   );
   console.log(`✔ OpenCode command: ${path.join(cmdDir, 'mamac.md')}`);
   console.log('\nType /mamac in any folder, in Claude Code or OpenCode.');
-  console.log('Notion sign-in, the brain and the onboarding interview arrive in v0.2.');
+  console.log('Notion: stage 2 registers it here; then /mamac-onboard signs in and builds your brain.');
 };

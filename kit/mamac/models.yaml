@@ -23,6 +23,26 @@ claude-code:
     speed: fast
     cost: low
 
+claude-code@opencode-go:
+  # Claude Code running on an OpenCode Go key (npx @opencode/console setup claude-code --go). The aliases point at the
+  # models set in ~/.claude/settings.json env: ANTHROPIC_DEFAULT_OPUS_MODEL / _SONNET_ / _HAIKU_. OpenCode's docs
+  # example maps opus → glm-5.3, sonnet → kimi-k3.1-pro, haiku → hy4-flash. Starter traits: confirm with /mamac-models.
+  - id: opus
+    reasoning: high
+    context: long
+    speed: medium
+    cost: medium
+  - id: sonnet
+    reasoning: high
+    context: long
+    speed: medium
+    cost: medium
+  - id: haiku
+    reasoning: medium
+    context: medium
+    speed: fast
+    cost: low
+
 opencode:
   # Fill from `opencode models` (ids look like provider/model). Until then, OpenCode agents use your session's model.
   # Example shape:

@@ -48,5 +48,5 @@ export const init = async (dir = '.', opts = {}) => {
     console.log('  git repository initialised (commit when you are ready)');
   }
   console.log('\nNext: open this folder in Claude Code or OpenCode and type /mamac');
-  console.log('Notion brain: coming in v0.2 (mamac connect). Until then everything stays in this repo.');
+  console.log('Notion brain: run /mamac-onboard in a session (stage 2). Until then everything stays in this repo.');
 };

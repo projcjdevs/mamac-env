@@ -3,7 +3,8 @@
 **Model-Agnostic Multi-Agentic Coding environment.** One agent team, one set of rules and one memory for Claude Code
 and OpenCode, with a Notion brain. Set it up once, then type `/mamac` in any folder.
 
-> Status: v0.1, in development. `init`, `build` and `doctor` work; Notion arrives in v0.2. See `docs/08-roadmap.md`.
+> Status: in development toward 1.0, design final. `init`, `build` and `doctor` work; the Notion brain is stage 2 of
+> five. See `docs/08-roadmap.md`.
 
 ## What it does
 
@@ -14,7 +15,7 @@ and OpenCode, with a Notion brain. Set it up once, then type `/mamac` in any fol
   Go plan.
 - **An enforced pipeline.** One plan, one approval, then contracts per task, a scope guard hook that blocks edits
   outside a task's files, a git worktree per task, deterministic verification and a clean-room QA pass.
-- **A brain that learns.** Identity, projects, sessions and lessons live in your Notion (v0.2). Lessons are proposed,
+- **A brain that learns.** Identity, projects, sessions and lessons live in your Notion. Lessons are proposed,
   you approve, the rules improve.
 
 ## Try it (from this repo)
@@ -33,13 +34,12 @@ Then open `../mamac-playground` in Claude Code or OpenCode and type `/mamac`.
 
 | Command | Status |
 |---|---|
-| `mamac init [dir]` | v0.1 |
-| `mamac build [dir] [--explain]` | v0.1 |
-| `mamac doctor [dir]` | v0.1 |
-| `mamac setup` | v0.1 installs the global `/mamac` skill; Notion in v0.2 |
-| `mamac connect` | v0.2 |
-| `mamac sync` | v0.3 |
-| `mamac upgrade` | v0.4 |
+| `mamac init [dir]` | working |
+| `mamac build [dir] [--explain]` | working |
+| `mamac doctor [dir]` | working |
+| `mamac setup` | installs the global `/mamac` skill; Notion registration in stage 2 |
+| `mamac models`, `mamac sync` | stage 3 |
+| `mamac upgrade`, `mamac pause` | stage 4 |
 
 ## How it compares
 

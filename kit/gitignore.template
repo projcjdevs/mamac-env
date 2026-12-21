@@ -5,4 +5,8 @@ node_modules/
 *.log
 dist/
 build/
-.worktrees/
+.claude/worktrees/
+.claude/settings.local.json
+
+# mamac: per-checkout state, never merged between worktrees
+.agent-state/ACTIVE_TASK

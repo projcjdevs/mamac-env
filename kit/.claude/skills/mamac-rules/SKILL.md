@@ -9,6 +9,6 @@ Input: the user's words after the command, for example `always use pnpm, never u
 2. Check for conflicts with existing rules and say so.
 3. Show the exact change as a small diff. Write only after the user says yes.
 4. Global change without Notion connected: write it to the `mamac:global` block and tell the user it is local until
-   they connect Notion.
+   they run /mamac-onboard.
 5. If permissions are affected (for example "never run docker"), also update `mamac/permissions.yaml` and run
    `npx mamac@latest build .`.

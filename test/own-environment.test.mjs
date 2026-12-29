@@ -14,7 +14,7 @@ it("this repo's own environment matches kit/ (if not: npm run env)", () => {
   }
 });
 
-it("this repo's AGENTS.md carries the same mamac block as the kit", () => {
+it("this repo's AGENTS.md carries the same mamac-env block as the kit", () => {
   const block = (file) => fs.readFileSync(path.join(root, file), 'utf8').match(/<!-- mamac:start[\s\S]*<!-- mamac:end -->/)[0];
   expect(block('AGENTS.md')).toBe(block('kit/AGENTS.md'));
 });

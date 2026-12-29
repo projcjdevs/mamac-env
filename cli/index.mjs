@@ -7,7 +7,7 @@ const notBuilt = (what, milestone) => () => {
   process.exitCode = 1;
 };
 
-const program = new Command('mamac')
+const program = new Command('mamac-env')
   .description('Prepares any project folder for Claude Code and OpenCode, without overwriting your files.')
   .version(VERSION)
   .option('--dry-run', 'show what would happen and write nothing')
@@ -18,6 +18,6 @@ program.command('doctor').description('check the machine and the setup').action(
 program.command('guide').description('how to use your environment').action(notBuilt('guide', 7));
 
 program.parseAsync().catch((err) => {
-  console.error(`mamac: ${err.message}`);
+  console.error(`mamac-env: ${err.message}`);
   process.exit(1);
 });

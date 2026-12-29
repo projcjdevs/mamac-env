@@ -30,7 +30,7 @@ Constraints, Open questions. Remove the "Not filled in yet" line.
 
 ## 3. Fill in `AGENTS.md`
 
-Outside the mamac block, and only when you know the answer: the commands to run, test and lint, and any conventions the
+Outside the mamac-env block, and only when you know the answer: the commands to run, test and lint, and any conventions the
 materials mention. Leave unknowns out.
 
 ## 4. Finish

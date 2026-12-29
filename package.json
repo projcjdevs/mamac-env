@@ -1,10 +1,10 @@
 {
-  "name": "mamac",
+  "name": "mamac-env",
   "version": "0.1.0",
   "description": "Prepares any project folder for Claude Code and OpenCode with one command, without overwriting your files.",
   "type": "module",
   "bin": {
-    "mamac": "cli/index.mjs"
+    "mamac-env": "cli/index.mjs"
   },
   "files": [
     "cli",

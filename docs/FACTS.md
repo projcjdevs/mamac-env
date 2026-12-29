@@ -35,7 +35,7 @@ date. "Live" means seen working in a real session, which counts more than the do
 
 | Fact | Checked |
 |---|---|
-| The name `mamac` is free | 2026-12-29 |
+| The name `mamac-env` is free | 2026-12-29 |
 | GitHub Actions can publish without a stored token (trusted publishing); the package must exist first | 2026-12-21 |
 
 ## Unknown, to settle in milestone 1

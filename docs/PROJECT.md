@@ -1,6 +1,6 @@
-# mamac
+# mamac-env
 
-_Model-Agnostic, Multi-Agent Coding environment. Also called mamac-env. Package and command: `mamac`._
+_Model-Agnostic, Multi-Agent Coding environment. Short name: mamac, as in the `/mamac-…` skills and the `mamac/` folder._
 
 ## What it is
 
@@ -46,7 +46,7 @@ Similar tools and how they compare: `context/landscape.md`.
 
 ## Words
 
-- **Kit**: the defaults mamac ships (`kit/`).
+- **Kit**: the defaults mamac-env ships (`kit/`).
 - **Blueprint**: a user's customized kit, reused across projects. Arrives in v2.
 - **Master**: the one source file for something generated into both tools, such as an agent.
 

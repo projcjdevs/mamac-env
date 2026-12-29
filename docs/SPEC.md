@@ -1,8 +1,8 @@
-# mamac v1 specification
+# mamac-env v1 specification
 
 What v1 does, exactly. `PROJECT.md` says why, `PLAN.md` says in which order it gets built.
 
-> **mamac prepares any project folder for Claude Code and OpenCode with one command, without overwriting your files.**
+> **mamac-env prepares any project folder for Claude Code and OpenCode with one command, without overwriting your files.**
 
 ## 1. Scope
 
@@ -13,16 +13,16 @@ In v1:
 - optional extras: identity, Notion project row, agents.
 
 Not in v1 (see `ROADMAP.md`): global setup, reusable blueprints, task contracts, worktrees, a lead agent, scope hooks,
-clean-room QA, start/end skills, unattended runs. mamac also never creates the code project itself: no create-vite, no
+clean-room QA, start/end skills, unattended runs. mamac-env also never creates the code project itself: no create-vite, no
 venv, no `package.json`.
 
 ## 2. Commands
 
 | Command | What it does |
 |---|---|
-| `npx mamac` | Sets up the current folder. Run again to add something, change a choice or update. |
-| `npx mamac doctor` | Checks the machine and the setup. Changes nothing. |
-| `npx mamac guide` | Prints a short walkthrough: what was created, what to type next, how to switch tools. |
+| `npx mamac-env` | Sets up the current folder. Run again to add something, change a choice or update. |
+| `npx mamac-env doctor` | Checks the machine and the setup. Changes nothing. |
+| `npx mamac-env guide` | Prints a short walkthrough: what was created, what to type next, how to switch tools. |
 
 Options for the main command:
 
@@ -49,8 +49,8 @@ Pressing Ctrl+C at any point before step 4 leaves the folder untouched.
 
 ### Running it again
 
-Reads `mamac/config.json`, shows the current choices, and offers: change a choice, update mamac's files, or quit.
-Turning something off removes only what mamac added and the user hasn't edited.
+Reads `mamac/config.json`, shows the current choices, and offers: change a choice, update mamac-env's files, or quit.
+Turning something off removes only what mamac-env added and the user hasn't edited.
 
 ## 3. What a project gets
 
@@ -68,7 +68,7 @@ mamac/
   models.json          models each tool offers, with traits   (only with agents)
   agents/*.md          agent masters                          (only with agents)
   identity.md          about the user, gitignored             (only with identity)
-  lock.json            what mamac created, for safe updates
+  lock.json            what mamac-env created, for safe updates
 .claude/skills/        mamac-project, mamac-plan, mamac-rules (+ mamac-identity, mamac-notion)
 .claude/agents/        generated from mamac/agents            (only with agents)
 .claude/settings.json  permissions, merged                    (unless safety is off)
@@ -79,7 +79,7 @@ opencode.jsonc         permissions and Notion, merged
 .gitignore             a few lines added
 ```
 
-`docs/` is the project's own content. `mamac/` is mamac's settings. `.claude/` and `.opencode/` keep the names the tools
+`docs/` is the project's own content. `mamac/` is mamac-env's settings. `.claude/` and `.opencode/` keep the names the tools
 require.
 
 ## 4. Never lose the user's work
@@ -88,13 +88,13 @@ This is the most important promise in v1. Every write goes through one module, a
 
 | File | If it doesn't exist | If it exists |
 |---|---|---|
-| Folders mamac doesn't own (`venv/`, `src/`, `notes/`...) | — | Never touched |
+| Folders mamac-env doesn't own (`venv/`, `src/`, `notes/`...) | — | Never touched |
 | `docs/*.md`, `mamac/identity.md` | Create | Skip |
-| `AGENTS.md` | Create from the template | Add mamac's marked block at the end; if the block is there, replace only the block |
+| `AGENTS.md` | Create from the template | Add mamac-env's marked block at the end; if the block is there, replace only the block |
 | `CLAUDE.md` | Create with `@AGENTS.md` | If it already imports AGENTS.md, skip; else add a marked block with the import |
 | `.gitignore` | Create | Add a marked block with only the missing lines |
 | `.claude/settings.json`, `.mcp.json`, `opencode.json(c)` | Create | Merge: add missing entries, keep every existing value and comment |
-| Skills, agents and commands mamac generates | Create | Replace only if unchanged since mamac wrote it (hash in `lock.json`); otherwise skip and say so |
+| Skills, agents and commands mamac-env generates | Create | Replace only if unchanged since mamac-env wrote it (hash in `lock.json`); otherwise skip and say so |
 
 Rules:
 
@@ -102,18 +102,18 @@ Rules:
   `.gitignore`. Text outside the block is never changed.
 - If an existing JSON file can't be parsed, skip it, say so, and print what to add by hand.
 - OpenCode's config can be `opencode.json` or `opencode.jsonc`. Use the one that exists; create `opencode.jsonc` if none.
-- On a conflict (the user's setting disagrees with mamac's), the user's value stays and the summary mentions it.
+- On a conflict (the user's setting disagrees with mamac-env's), the user's value stays and the summary mentions it.
 - The CLAUDE.md case matters: when a `CLAUDE.md` exists without the import, Claude Code doesn't read `AGENTS.md` at all.
 - Everything is planned first as a list of actions, then written. `--dry-run` prints the same list.
 
-`mamac/lock.json` records, per file mamac wrote: path, hash of what was written, and for merged JSON the entries that
+`mamac/lock.json` records, per file mamac-env wrote: path, hash of what was written, and for merged JSON the entries that
 were added. It holds nothing secret and is committed.
 
 ## 5. AGENTS.md: a map, not a dump
 
 Both tools load it in every session, so it stays short (target under 150 lines) and points to everything else.
 
-- **mamac's block** (updated by mamac): the map of context files, and the working rules: read the status first, keep the
+- **mamac-env's block** (updated by mamac-env): the map of context files, and the working rules: read the status first, keep the
   plan and status current, respect secrets, take turns between tools.
 - **Outside the block** (belongs to the user, changed by `/mamac-rules`): commands, conventions, project rules.
 
@@ -155,7 +155,7 @@ before replacing existing content.
 
 ### Notion in v1
 
-- Optional. The connection is the coding tool's own Notion sign-in through `https://mcp.notion.com/mcp`. mamac's code
+- Optional. The connection is the coding tool's own Notion sign-in through `https://mcp.notion.com/mcp`. mamac-env's code
   never talks to Notion and never holds a token.
 - One **Projects** database for all of the user's projects: Name, Status, Summary, Stack, Repo, Next, Updated. This
   project is one row. The skill finds the database or creates it, after asking where.
@@ -174,23 +174,23 @@ Three choices: none (one AI does everything), the starter team, or the user's ow
 | tester | Writes and runs tests | Yes |
 
 - Masters live in `mamac/agents/*.md`: `id`, `name`, `description`, `needs`, `tools`, `max_steps`, then instructions.
-- mamac generates `.claude/agents/` and `.opencode/agents/` from them.
+- mamac-env generates `.claude/agents/` and `.opencode/agents/` from them.
 - They are ordinary subagents. The main session decides when to use them; there is no pipeline in v1.
 - **Import mine:** existing agents in `.claude/agents` or `.opencode/agents` become masters, and the other tool's version
-  is generated. Fields mamac doesn't know are kept for the tool they came from. Originals are not changed.
+  is generated. Fields mamac-env doesn't know are kept for the tool they came from. Originals are not changed.
 
 ### Model traits
 
 - An agent's `needs`: reasoning (low/medium/high), context (short/medium/long), speed, cost.
 - `mamac/models.json` rates each tool's models the same way. A list can be specific to a provider, written
-  `claude-code@opencode-go`; mamac detects the provider behind Claude Code by itself.
+  `claude-code@opencode-go`; mamac-env detects the provider behind Claude Code by itself.
 - The resolver picks the cheapest model that meets the needs. If nothing fits or the list is empty, the agent uses the
   session's model. A missing or stale list never breaks anything.
 - With agents off, none of this exists in the project.
 
 ## 9. Safety (optional)
 
-`mamac/safety.json` is the one place; mamac translates it for both tools.
+`mamac/safety.json` is the one place; mamac-env translates it for both tools.
 
 | Level | Secrets (`.env`, keys) | Risky commands (`rm -rf`, force-push, hard reset) | Installs, `git push` | Other edits and commands |
 |---|---|---|---|---|
@@ -215,13 +215,13 @@ session model. Exit code 1 only for real problems.
   JSON with comments without losing them). Nothing else without asking Charles.
 - Flow: `detect` → `ask` → `plan` (a list of actions) → `write`. Everything before `write` is pure and testable.
 - Adapters (`src/core/adapters/`) take the project's settings and return files and JSON fragments. One adapter per tool.
-- Published on npm as `mamac`; the package contains `cli/`, `src/`, `kit/`.
+- Published on npm as `mamac-env`; the package contains `cli/`, `src/`, `kit/`.
 
 ## 12. Definition of done for v1
 
-1. `npx mamac` works in: an empty folder, a Node project, a Python project with a venv, a Jupyter folder, a
+1. `npx mamac-env` works in: an empty folder, a Node project, a Python project with a venv, a Jupyter folder, a
    `frontend/` + `backend/` repo, and a repo that already has `AGENTS.md`, `CLAUDE.md` and tool settings.
-2. In each, no file the user had is lost or changed outside mamac's block, proven by tests that compare before and after.
+2. In each, no file the user had is lost or changed outside mamac-env's block, proven by tests that compare before and after.
 3. Both tools load the rules, skills, agents and permissions, checked live.
 4. The switching trial passes: work started in one tool continues in the other with nothing re-explained.
-5. Someone who has never seen mamac can set up a project using only the README and `npx mamac guide`.
+5. Someone who has never seen mamac-env can set up a project using only the README and `npx mamac-env guide`.

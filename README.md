@@ -1,10 +1,10 @@
-# mamac
+# mamac-env
 
 **One command that prepares any project folder for Claude Code and OpenCode, without overwriting your files.**
 
-> In development. `npx mamac` doesn't work yet; see `docs/STATUS.md`.
+> In development. `npx mamac-env` doesn't work yet; see `docs/STATUS.md`.
 
-mamac (Model-Agnostic, Multi-Agent Coding environment) adds what AI coding tools need to understand your project, in one
+mamac-env (Model-Agnostic, Multi-Agent Coding environment) adds what AI coding tools need to understand your project, in one
 place both tools share:
 
 - **`AGENTS.md`**: rules, conventions, commands and a map of your project
@@ -19,12 +19,12 @@ It works with any language, leaves your existing files alone, and never installs
 
 Stop halfway in one AI tool, open the folder in the other, and keep going without explaining anything again.
 
-## Working on mamac
+## Working on mamac-env
 
 ```bash
 npm install
 npm test
-npm run env     # refresh this repo's own mamac environment after changing kit/
+npm run env     # refresh this repo's own mamac-env environment after changing kit/
 ```
 
 Start with `docs/PROJECT.md` and `docs/SPEC.md`. MIT licensed.

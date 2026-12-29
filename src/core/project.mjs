@@ -59,7 +59,7 @@ export const readSkills = (dir, names) =>
 export const readProject = (root) => {
   const m = path.join(root, 'mamac');
   const config = readJson(path.join(m, 'config.json'), null);
-  if (!config) throw new Error(`${root} has no mamac/config.json. Run npx mamac there first.`);
+  if (!config) throw new Error(`${root} has no mamac/config.json. Run npx mamac-env there first.`);
   return {
     config,
     agents: config.agents && config.agents !== 'none' ? readAgents(path.join(m, 'agents')) : [],

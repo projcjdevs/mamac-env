@@ -1,5 +1,5 @@
 {
-  "_help": "What mamac knows about languages and kinds of projects. 'stacks' are detected from files and can combine; 'kinds' are asked when unclear. Commands found in the project itself win over these.",
+  "_help": "What mamac-env knows about languages and kinds of projects. 'stacks' are detected from files and can combine; 'kinds' are asked when unclear. Commands found in the project itself win over these.",
   "stacks": {
     "node": {
       "label": "Node.js",

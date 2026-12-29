@@ -1,4 +1,4 @@
-// Gives this repository its own mamac environment, straight from kit/ (decision V1-16). Run: npm run env
+// Gives this repository its own mamac-env environment, straight from kit/ (decision V1-16). Run: npm run env
 // Until the safe writer exists, this script simply overwrites the generated files. That is fine here, because
 // everything it writes comes from kit/ and mamac/config.json. Never point it at another project.
 import fs from 'node:fs';

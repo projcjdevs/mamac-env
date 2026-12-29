@@ -8,7 +8,7 @@ import { toolList } from '../src/core/adapters/claude-code.mjs';
 
 const kitSafety = readJson(path.join(KIT_DIR, 'safety.json'));
 
-/** A project as mamac would set it up, with some choices changed. */
+/** A project as mamac-env would set it up, with some choices changed. */
 const project = (choices = {}) => {
   const config = { safety: 'basic', agents: 'none', identity: false, notion: { enabled: false }, ...choices };
   return {
@@ -155,7 +155,7 @@ describe('the kit', () => {
     }
   });
 
-  it('has one mamac block in AGENTS.md, and user sections outside it', () => {
+  it('has one mamac-env block in AGENTS.md, and user sections outside it', () => {
     const text = fs.readFileSync(path.join(KIT_DIR, 'AGENTS.md'), 'utf8');
     const [before, block, after] = [text.split('<!-- mamac:start')[0], text.split('<!-- mamac:start')[1].split('<!-- mamac:end -->')[0], text.split('<!-- mamac:end -->')[1]];
     expect(before).toContain('{{name}}');

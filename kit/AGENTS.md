@@ -1,6 +1,6 @@
 # {{name}}
 
-<!-- mamac:start (managed by mamac; edits in this block are replaced on update) -->
+<!-- mamac:start (managed by mamac-env; edits in this block are replaced on update) -->
 ## Where the context lives
 
 Read `docs/STATUS.md` at the start of every session. Open the others when the task needs them.

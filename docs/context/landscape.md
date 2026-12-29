@@ -24,13 +24,13 @@ Checked December 2026. Re-check before launch; this space moves monthly.
 - **GitHub Spec Kit**, **OpenSpec**, **GSD (Get Shit Done)**, **Kiro**: spec-first workflows.
 - Claude Code's own subagents, agent teams and worktrees; OpenCode's agents and commands.
 
-## What mamac v1 does differently
+## What mamac-env v1 does differently
 
-- **rulesync and similar tools** keep rules you already wrote in sync, from their own source folder. mamac sets up the
+- **rulesync and similar tools** keep rules you already wrote in sync, from their own source folder. mamac-env sets up the
   whole environment, including the parts you haven't written yet, and fits into folders that already have files.
-- **BMAD, Spec Kit and similar** bring a way of working. mamac brings a place to work, and stays out of how you do it.
+- **BMAD, Spec Kit and similar** bring a way of working. mamac-env brings a place to work, and stays out of how you do it.
 - **The context layer** is the part to be best at: an overview, a plan and a status that come from your materials or chat,
-  and that every tool reads. If those skills aren't good, mamac is only a template.
+  and that every tool reads. If those skills aren't good, mamac-env is only a template.
 
 Honest risk: both tools keep adding features of their own. Claude Code already reads `AGENTS.md` by itself in recent
-versions. mamac stays thin and drops a piece when a tool does it better.
+versions. mamac-env stays thin and drops a piece when a tool does it better.

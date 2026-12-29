@@ -1,9 +1,9 @@
-# mamac
+# mamac-env
 
 One command that prepares any project folder for Claude Code and OpenCode, without overwriting the user's files. This
 repository builds it, and uses its own environment while doing so.
 
-<!-- mamac:start (managed by mamac; edits in this block are replaced on update) -->
+<!-- mamac:start (managed by mamac-env; edits in this block are replaced on update) -->
 ## Where the context lives
 
 Read `docs/STATUS.md` at the start of every session. Open the others when the task needs them.
@@ -36,7 +36,7 @@ More for this repository:
 | `docs/DECISIONS.md` | What was decided and why; append only |
 | `docs/FACTS.md` | Checked facts about Claude Code and OpenCode formats |
 | `docs/ROADMAP.md` | v2 to v4. Not to be built now |
-| `kit/` | What mamac puts into users' projects: templates, skills, agents, safety levels, presets, models |
+| `kit/` | What mamac-env puts into users' projects: templates, skills, agents, safety levels, presets, models |
 | `src/core/` | Reading a project, one adapter per tool, the trait resolver |
 | `archive/` | The earlier, heavier design. Ignore it unless you are asked about v3 |
 

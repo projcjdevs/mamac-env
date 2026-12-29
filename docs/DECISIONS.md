@@ -35,3 +35,9 @@ Append only. To change one, add a new entry that names the old one. The 43 decis
 | V1-21 | Safety adds exceptions only; it never pre-approves edits or loosens a tool's defaults | A setup tool shouldn't lower someone's guard |
 | V1-22 | Settings are JSON; only agent files keep a YAML header | One format, one dependency fewer |
 | V1-23 | Common `.env` files are listed one by one instead of `.env.*` | `.env.example` must stay readable, and Claude Code's deny rules allow no exceptions |
+
+## 29 December 2026
+
+| ID | Decision | Why |
+|---|---|---|
+| V1-24 | The project, npm package and command are called **mamac-env** (`npx mamac-env`). The skills stay `/mamac-…` and the settings folder stays `mamac/`. Replaces the command name in V1-02 | Charles's choice; matches the GitHub repo, and says what it is: an environment |

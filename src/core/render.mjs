@@ -1,5 +1,5 @@
 // A project's mamac/ settings → what each tool needs. Pure: returns everything, writes nothing.
-//   files:    whole files mamac owns ({ path, content })
+//   files:    whole files mamac-env owns ({ path, content })
 //   settings: JSON to merge into files that may hold the user's own settings ({ path, json })
 import { readProject } from './project.mjs';
 import { pickCatalogs, resolveAll } from './resolve-models.mjs';

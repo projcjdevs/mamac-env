@@ -1,4 +1,4 @@
-# Plan: mamac v1
+# Plan: mamac-env v1
 
 Built in order, one milestone at a time. The design is settled in `SPEC.md`; trials find fixes, they don't reopen scope.
 A task is done when its tests pass and it is ticked here.
@@ -37,7 +37,7 @@ The heart of the promise "never lose the user's work" (`SPEC.md` section 4).
 - [ ] Spot a folder of notes to suggest to `/mamac-project`
 - [ ] Test folders: empty, Node, Python with venv, Jupyter, frontend + backend
 
-## 4. `npx mamac`
+## 4. `npx mamac-env`
 
 - [ ] The questions, the summary, one confirmation, next steps
 - [ ] `--dry-run` and `--yes`
@@ -75,7 +75,8 @@ The heart of the promise "never lose the user's work" (`SPEC.md` section 4).
 
 ## 9. Release
 
-- [ ] GitHub repo; tests on Windows, macOS and Linux, Node 22 and 24
+- [x] GitHub repo created (Charles)
+- [ ] Tests in GitHub Actions on Windows, macOS and Linux, Node 22 and 24
 - [ ] README with a short demo
 - [ ] Charles publishes the first version to npm himself; after that, releases come from GitHub Actions without a stored
       token

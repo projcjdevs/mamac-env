@@ -6,7 +6,7 @@ _Rewrite this file, don't add to it. Under 40 lines. Whoever reads it next knows
 
 ## Now
 
-The v1 design is approved and the folder is ready. No live session has happened yet. `npx mamac` itself isn't built: the
+The v1 design is approved and the folder is ready. No live session has happened yet. `npx mamac-env` itself isn't built: the
 CLI only answers "not built yet".
 
 What works, with passing tests: the kit drafts in `kit/`, and the code that turns a project's `mamac/` settings into the

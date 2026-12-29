@@ -1,6 +1,6 @@
 {
   "mamac": "0.1.0",
-  "project": { "name": "mamac", "kind": "cli", "stacks": ["node"] },
+  "project": { "name": "mamac-env", "kind": "cli", "stacks": ["node"] },
   "safety": "basic",
   "agents": "starter",
   "identity": false,

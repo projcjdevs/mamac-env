@@ -1,7 +1,14 @@
 node_modules/
+coverage/
+*.log
+*.tgz
+*.mp4
+.DS_Store
 .env
 .env.*
-*.log
-.DS_Store
-coverage/
-/playground/
+!.env.example
+
+# mamac:start
+mamac/identity.md
+.claude/settings.local.json
+# mamac:end

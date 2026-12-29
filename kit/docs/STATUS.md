@@ -1,0 +1,21 @@
+# Status
+
+_Rewrite this file, don't add to it. Under 40 lines. Whoever reads it next knows nothing else._
+
+**Updated:** {{date}}, by mamac setup
+
+## Now
+
+The environment is set up. No work has started.
+
+## Just done
+
+- Set up the project environment
+
+## Next
+
+- Describe the project with `/mamac-project`
+
+## Watch out for
+
+- Nothing yet

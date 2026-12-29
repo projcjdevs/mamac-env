@@ -1,49 +1,67 @@
-# mamac: instructions for agents working on this repository
+# mamac
 
-You are helping build **mamac** (Model-Agnostic Multi-Agent Coding): an npm CLI plus a kit of plain files plus a Notion
-template, that gives Claude Code and OpenCode (and later other harnesses) one shared agent team, one rule set and one
-memory, set up once per person and reused in every project.
+One command that prepares any project folder for Claude Code and OpenCode, without overwriting the user's files. This
+repository builds it, and uses its own environment while doing so.
 
-Read this file fully before doing anything. Then read `docs/08-roadmap.md` to see what is being built right now.
+<!-- mamac:start (managed by mamac; edits in this block are replaced on update) -->
+## Where the context lives
 
-## What this repository contains
+Read `docs/STATUS.md` at the start of every session. Open the others when the task needs them.
 
-| Path | What it is | Who edits it |
-|---|---|---|
-| `docs/` | The design: vision, how it works, architecture, agents and pipeline, Notion brain, CLI spec, landscape, roadmap, decisions, checked facts, open questions | Humans and agents, through review |
-| `cli/`, `src/` | The mamac CLI (Node.js, ES modules, no build step) | Agents, within a task |
-| `kit/` | The payload copied into every user project: master agents, skills, scripts, templates, AGENTS.md template | Agents, within a task; changes here change every user's projects |
-| `brain/` | The Notion brain schema (`schema.json`) that the CLI builds after the user signs in | Agents, within a task |
-| `test/` | Tests (`npm test`) | Agents |
-| `.agent-state/` | Where this repo's own work stands: current state, handoff, proposed lessons | The lead agent of a session |
+| File | What it tells you |
+|---|---|
+| `docs/STATUS.md` | Where things stand, what's next, notes from the last session |
+| `docs/PLAN.md` | Milestones and tasks |
+| `docs/PROJECT.md` | What is being built, for whom and why |
+| `docs/context/` | Raw materials: notes, research, references |
+| `mamac/identity.md` | Who the user is and how they like to work (may not exist) |
 
-## Non-negotiables
+## Working rules
 
-1. **The docs are the spec.** If code and `docs/` disagree, stop and ask which one is right. Record every design
-   change as a new entry in `docs/09-decisions.md` (never rewrite an old entry: supersede it).
-2. **Tool facts change monthly.** Anything about Claude Code, OpenCode, Notion MCP or rulesync (file locations,
-   frontmatter fields, flags) must be checked against the official docs before code depends on it. Record what you
-   checked, with the date and the link, in `docs/10-facts-checked.md`.
-3. **No hardcoded model names in agent definitions.** Agents declare traits (`needs:`); only `kit/mamac/models.yaml`
-   names models, and only the resolver turns traits into a model id.
-4. **Generated files are never edited by hand.** Anything `mamac build` writes carries a GENERATED header. Change the
-   master and rebuild.
-5. **Secrets never enter the repo or Notion.** No API keys, tokens or passwords in files, logs, tests or examples.
-6. **Small, verified steps.** Run `npm test` before you say something works. Show the command and its output.
-7. **Ask before**: adding a dependency, changing the public CLI surface (`docs/06-cli-spec.md`), changing the kit's
-   file layout, or anything that writes outside this folder.
+1. **Keep the plan and status current.** When you finish a piece of work, or before you stop, tick `docs/PLAN.md` and
+   rewrite `docs/STATUS.md`. The next session may be a different AI tool that knows nothing but these files.
+2. Check before you claim: run the commands below and say what you ran.
+3. Never read, print or commit secrets such as `.env` files and keys.
+4. Ask before installing dependencies, deleting things you didn't create, or pushing.
+5. If two of these files disagree, or a request conflicts with them, say so instead of guessing.
+6. Don't edit files in `.opencode/agents/`, `.opencode/commands/` or `.claude/agents/` by hand when they come from
+   `mamac/`; change the source there.
+<!-- mamac:end -->
 
-## How to work here
+More for this repository:
 
-- Node 22+, plain JavaScript ES modules (`.mjs`), no TypeScript build step for now.
-- Keep functions small and pure where possible: the adapters (`src/core/adapters/*`) take data and return files.
-- Every CLI command has one file in `src/commands/`.
-- Tests: `npm test` (vitest). Every adapter and the resolver have tests.
-- When you finish a session, update `.agent-state/HANDOFF.md` (where we left off, what's next) and add anything you
-  learned the hard way to `.agent-state/LESSONS-proposed.md`.
+| File or folder | What it holds |
+|---|---|
+| `docs/SPEC.md` | What v1 does, exactly. **The spec wins over any other file** |
+| `docs/DECISIONS.md` | What was decided and why; append only |
+| `docs/FACTS.md` | Checked facts about Claude Code and OpenCode formats |
+| `docs/ROADMAP.md` | v2 to v4. Not to be built now |
+| `kit/` | What mamac puts into users' projects: templates, skills, agents, safety levels, presets, models |
+| `src/core/` | Reading a project, one adapter per tool, the trait resolver |
+| `archive/` | The earlier, heavier design. Ignore it unless you are asked about v3 |
 
-## Start of every session
+## Commands
 
-1. Read `.agent-state/HANDOFF.md` and `.agent-state/CURRENT_STATE.md`.
-2. Read the current milestone in `docs/08-roadmap.md`.
-3. Say what you plan to do in this session and wait for a yes before large changes.
+- Install: `npm install`
+- Test: `npm test`
+- Refresh this repo's own environment after changing `kit/`: `npm run env`
+- Try the CLI: `node cli/index.mjs --help`
+
+## Conventions
+
+- Node 22+, plain JavaScript modules (`.mjs`), no build step. Must work on Windows, macOS and Linux: use `node:path`, and
+  no shell-only tricks.
+- Small pure functions: detect, plan and render return data; only the safe writer touches the user's files.
+- Every behaviour in the spec that can lose or change a user's file has a test that compares the folder before and after.
+- Tests run in temporary folders, never in a real project.
+- Plain words in everything users read. No jargon without a short explanation.
+
+## Project rules
+
+- The most important promise is to never lose the user's work. If a change puts that at risk, stop and say so.
+- Keep v1 small. An idea that isn't in the spec goes under Later in `docs/PLAN.md` or into `docs/ROADMAP.md`.
+- Changing the spec needs Charles's yes and a new line in `docs/DECISIONS.md`.
+- Tool formats change often: check the official docs before relying on one, and record it in `docs/FACTS.md` with the
+  date.
+- Skills, agents and generated files come from `kit/`: change them there, then run `npm run env`.
+- Ask before adding a dependency or writing outside this folder. Charles types every password, key and code himself.

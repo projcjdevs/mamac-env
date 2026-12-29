@@ -1,0 +1,4 @@
+# The same line endings everywhere: tests compare generated files byte for byte, also on Windows.
+* text=auto eol=lf
+*.gz binary
+*.png binary

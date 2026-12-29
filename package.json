@@ -1,7 +1,7 @@
 {
   "name": "mamac",
   "version": "0.1.0",
-  "description": "Model-agnostic multi-agent coding: one agent team, rules and memory for Claude Code and OpenCode, with a Notion brain. Set up once, /mamac in any folder.",
+  "description": "Prepares any project folder for Claude Code and OpenCode with one command, without overwriting your files.",
   "type": "module",
   "bin": {
     "mamac": "cli/index.mjs"
@@ -10,7 +10,6 @@
     "cli",
     "src",
     "kit",
-    "brain",
     "README.md",
     "LICENSE"
   ],
@@ -18,24 +17,23 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "vitest run",
-    "mamac": "node cli/index.mjs"
+    "test": "vitest run --dir test",
+    "env": "node scripts/env.mjs"
   },
   "keywords": [
     "claude-code",
     "opencode",
-    "agents",
-    "multi-agent",
-    "notion",
     "agents-md",
+    "ai",
+    "project-setup",
+    "scaffolding",
     "skills"
   ],
   "license": "MIT",
   "dependencies": {
     "@clack/prompts": "^0.11.0",
     "commander": "^14.0.0",
-    "gray-matter": "^4.0.3",
-    "yaml": "^2.8.0"
+    "gray-matter": "^4.0.3"
   },
   "devDependencies": {
     "vitest": "^3.2.0"

@@ -47,8 +47,8 @@ export const TOOLS = ['claude-code', 'opencode'];
 /**
  * Pick each tool's catalog. A catalog may be specific to the provider behind the tool, written `<tool>@<provider>`
  * (for example `claude-code@opencode-go`, where Claude Code's opus/sonnet/haiku aliases point at Go models). The
- * provider-specific catalog wins; the plain `<tool>` catalog is the fallback. (D-029)
- * @param {Record<string, any[]>} models  models.yaml
+ * provider-specific catalog wins; the plain `<tool>` catalog is the fallback.
+ * @param {Record<string, any[]>} models  mamac/models.json
  * @param {Record<string, string>} providers  detected provider per tool, e.g. { 'claude-code': 'opencode-go' }
  */
 export const pickCatalogs = (models = {}, providers = {}) =>

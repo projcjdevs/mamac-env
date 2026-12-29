@@ -1,0 +1,52 @@
+{
+  "_help": "What mamac knows about languages and kinds of projects. 'stacks' are detected from files and can combine; 'kinds' are asked when unclear. Commands found in the project itself win over these.",
+  "stacks": {
+    "node": {
+      "label": "Node.js",
+      "detect": ["package.json"],
+      "commandsFrom": "package.json scripts",
+      "gitignore": ["node_modules/", "dist/", "*.log", ".env", ".env.*", "!.env.example"],
+      "rules": ["Use the package manager whose lockfile is in the repo; don't mix them."]
+    },
+    "python": {
+      "label": "Python",
+      "detect": ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile", ".venv/", "venv/"],
+      "commands": { "test": "pytest" },
+      "gitignore": [".venv/", "venv/", "__pycache__/", "*.pyc", ".pytest_cache/", ".env", ".env.*", "!.env.example"],
+      "rules": ["Always use the project's virtual environment; never install packages globally."]
+    },
+    "jupyter": {
+      "label": "Jupyter notebooks",
+      "detect": ["*.ipynb", "notebooks/"],
+      "gitignore": [".ipynb_checkpoints/", "data/raw/"],
+      "rules": [
+        "Notebooks are JSON: edit them with notebook-aware tools, not as plain text.",
+        "Don't commit large data files or notebook outputs."
+      ]
+    },
+    "go": {
+      "label": "Go",
+      "detect": ["go.mod"],
+      "commands": { "test": "go test ./...", "run": "go run ." },
+      "gitignore": ["bin/", ".env"],
+      "rules": ["Run gofmt on changed files."]
+    },
+    "rust": {
+      "label": "Rust",
+      "detect": ["Cargo.toml"],
+      "commands": { "test": "cargo test", "run": "cargo run", "lint": "cargo clippy" },
+      "gitignore": ["target/", ".env"],
+      "rules": ["Run cargo fmt on changed files."]
+    }
+  },
+  "kinds": {
+    "fullstack": { "label": "Full-stack web app", "conventions": ["Say which part a change belongs to: frontend, backend or both."] },
+    "frontend": { "label": "Frontend", "conventions": [] },
+    "backend": { "label": "Backend or API", "conventions": ["Validate input at the edge; never log secrets."] },
+    "cli": { "label": "CLI tool", "conventions": ["Useful --help text and clear error messages; exit code 1 on failure."] },
+    "python": { "label": "Python project", "conventions": [] },
+    "data": { "label": "Data or notebooks", "conventions": ["Keep raw data unchanged; write results to a separate folder."] },
+    "other": { "label": "Something else", "conventions": [] },
+    "unsure": { "label": "Not sure yet", "conventions": [] }
+  }
+}

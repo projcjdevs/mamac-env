@@ -1,0 +1,14 @@
+{
+  "_help": "Models each tool offers, rated by traits. reasoning: low|medium|high. context: short|medium|long. speed: slow|medium|fast. cost: low|medium|high. A list can be specific to a provider, written tool@provider. An empty list means agents use the session's model.",
+  "claude-code": [
+    { "id": "opus", "reasoning": "high", "context": "long", "speed": "slow", "cost": "high" },
+    { "id": "sonnet", "reasoning": "high", "context": "long", "speed": "medium", "cost": "medium" },
+    { "id": "haiku", "reasoning": "medium", "context": "medium", "speed": "fast", "cost": "low" }
+  ],
+  "claude-code@opencode-go": [
+    { "id": "opus", "reasoning": "high", "context": "long", "speed": "medium", "cost": "medium" },
+    { "id": "sonnet", "reasoning": "high", "context": "long", "speed": "medium", "cost": "medium" },
+    { "id": "haiku", "reasoning": "medium", "context": "medium", "speed": "fast", "cost": "low" }
+  ],
+  "opencode": []
+}

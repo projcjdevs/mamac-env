@@ -1,0 +1,39 @@
+{
+  "allow": {
+    "run": []
+  },
+  "ask": {
+    "run": [
+      "git push",
+      "git reset --hard",
+      "git clean",
+      "rm -rf",
+      "npm install",
+      "npm i",
+      "pnpm add",
+      "yarn add",
+      "bun add",
+      "pip install",
+      "uv add",
+      "poetry add",
+      "cargo add",
+      "go get"
+    ],
+    "edit": []
+  },
+  "deny": {
+    "run": [],
+    "read": [
+      ".env",
+      ".env.local",
+      ".env.*.local",
+      ".env.development",
+      ".env.production",
+      ".env.staging",
+      "*.pem",
+      "*.key",
+      "secrets/**"
+    ],
+    "edit": []
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "_help": "The rules behind each safety level. A project gets one level copied into mamac/safety.json, where the user can change it. 'run' holds the start of a command, 'read' and 'edit' hold file patterns. mamac translates them for both tools.",
+  "basic": {
+    "allow": { "run": [] },
+    "ask": {
+      "run": [
+        "git push",
+        "git reset --hard",
+        "git clean",
+        "rm -rf",
+        "npm install",
+        "npm i",
+        "pnpm add",
+        "yarn add",
+        "bun add",
+        "pip install",
+        "uv add",
+        "poetry add",
+        "cargo add",
+        "go get"
+      ],
+      "edit": []
+    },
+    "deny": {
+      "run": [],
+      "read": [
+        ".env",
+        ".env.local",
+        ".env.*.local",
+        ".env.development",
+        ".env.production",
+        ".env.staging",
+        "*.pem",
+        "*.key",
+        "secrets/**"
+      ],
+      "edit": []
+    }
+  },
+  "strict": {
+    "allow": { "run": [] },
+    "ask": { "run": ["*"], "edit": ["*"] },
+    "deny": {
+      "run": ["git push --force", "git push -f", "git reset --hard", "git clean", "rm -rf"],
+      "read": [
+        ".env",
+        ".env.local",
+        ".env.*.local",
+        ".env.development",
+        ".env.production",
+        ".env.staging",
+        "*.pem",
+        "*.key",
+        "secrets/**"
+      ],
+      "edit": []
+    }
+  }
+}

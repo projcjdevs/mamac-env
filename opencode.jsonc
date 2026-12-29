@@ -1,0 +1,165 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git reset --hard *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git clean *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -rf *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "npm install *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "npm i *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm add *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "yarn add *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "bun add *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "pip install *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "uv add *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "poetry add *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo add *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "go get *",
+      "effect": "ask"
+    },
+    {
+      "action": "read",
+      "resource": ".env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": ".env.local",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/.env.local",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": ".env.*.local",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/.env.*.local",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": ".env.development",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/.env.development",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": ".env.production",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/.env.production",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": ".env.staging",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/.env.staging",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "secrets/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/secrets/*",
+      "effect": "deny"
+    }
+  ]
+}

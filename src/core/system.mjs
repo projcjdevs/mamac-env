@@ -24,7 +24,7 @@ export const gitInit = (dir) => spawnSync('git', ['init', '-q'], { cwd: dir, enc
 /**
  * Which provider is behind Claude Code on this machine, from ANTHROPIC_BASE_URL in the environment or in
  * ~/.claude/settings.json's env block. `opencode-go` when it points at OpenCode Go, `opencode` for OpenCode Console,
- * else `anthropic`. MAMAC_CLAUDE_PROVIDER overrides. (D-029)
+ * else `anthropic`. MAMAC_CLAUDE_PROVIDER overrides.
  */
 export const claudeProvider = (env = process.env, home = os.homedir()) => {
   if (env.MAMAC_CLAUDE_PROVIDER) return env.MAMAC_CLAUDE_PROVIDER;

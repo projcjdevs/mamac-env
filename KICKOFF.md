@@ -1,44 +1,50 @@
-# Kickoff prompt (paste into Claude Code, first session)
+# Starting in Claude Code
 
-Paste this only after you've approved the final brief. If you want something changed, change the decision first
-(ask in the planning chat, or tell Claude Code to add a superseding entry in docs/09).
+## The first session
 
-Open a terminal, `cd $HOME\Documents\mamac`, run `claude`, then paste everything in the box.
+Open PowerShell, then:
 
-```text
-You're joining mamac as my engineering partner. I'm Charles, owner and product lead. This folder was prepared in a
-long planning chat. The design is final and approved: docs/09-decisions.md (D-001 to D-043) is the spec, and
-docs/11-open-questions.md has no open questions left. Don't reopen decisions; if something in the docs turns out
-wrong in practice, tell me, propose a superseding decision, and wait for my yes.
-
-0. Make sure this folder has the final design. If docs/13-deployment.md is missing and my Downloads folder has
-   mamac-final-design.patch, apply it with: git am "$HOME\Downloads\mamac-final-design.patch"
-   (if git asks for my name and email, ask me for them). If that fails, try git apply --3way and show me the result.
-
-1. Read, in this order: AGENTS.md, .agent-state/HANDOFF.md, .agent-state/CURRENT_STATE.md, docs/08-roadmap.md,
-   docs/09-decisions.md (the final review at the end matters most), docs/13-deployment.md. Open the other docs only
-   when a task needs them.
-
-2. Check my machine: node --version (needs 22+), git --version, claude --version, opencode --version, and which
-   provider Claude Code is using (node cli/index.mjs doctor . shows it). Tell me plainly what's missing.
-
-3. npm install, npm test (expect 17 passing), then npm link so `mamac` works in any folder. Show me the output.
-
-4. Brief me in 10 lines or fewer: what mamac is, what works today, what stage 1 contains, and what you need from me
-   for stage 1 (accounts, logins, the first npm publish).
-
-5. Plan stage 1 of docs/08 as a short checklist with the order you'll do it in, and wait for my yes. After that, work
-   through stage 1 on your own: small verified steps, tests after each change, a commit per finished item. Stop and
-   ask me only for: anything I must do myself (GitHub repo creation, npm login and 2FA, approving tool prompts), a
-   new dependency, writing outside this folder, or a fact from docs/11 that fails and needs its fallback.
-
-Ground rules: never put a key, token or password in any file or in chat; I type credentials myself. Keep docs/10
-updated when you confirm a fact. Before we stop, update .agent-state/HANDOFF.md and CURRENT_STATE.md and tick
-docs/08.
+```powershell
+cd $HOME\Documents\mamac
+claude
 ```
 
-## If Claude Code isn't set up yet
+Claude Code asks whether you trust the folder. Say yes, then paste this:
 
-- **On OpenCode Go (your plan):** `npx @opencode/console setup claude-code --go` points Claude Code at your Go key
-  (Node 22+). mamac then picks the `claude-code@opencode-go` model catalog by itself.
-- **With a Claude subscription:** install Claude Code and sign in; mamac uses the plain `claude-code` catalog.
+```text
+We're building mamac v1 together. I'm Charles: I own the product and approve decisions, and I'm still learning npm and
+CLI tooling, so explain in plain words as you go.
+
+The design is approved. docs/SPEC.md says exactly what v1 does and docs/PLAN.md says in which order. Ignore archive/,
+which is an older, heavier design.
+
+1. Read docs/STATUS.md, docs/PROJECT.md, docs/SPEC.md and docs/PLAN.md.
+2. Check my machine: node (22 or newer), git, claude and opencode versions. Tell me what's missing and how to fix it.
+3. Run npm install and npm test. Show me the result.
+4. In at most 10 lines, tell me what mamac v1 is, what works today, and what milestone 1 is. If something in the spec is
+   unclear or looks wrong to you, say it now.
+5. Do milestone 1 with me: check that this folder's skills, agents, rules and permissions really load here in Claude
+   Code. Tell me exactly what to type or click for the parts only I can see. Then give me the steps to check the same in
+   OpenCode.
+6. Record the results in docs/FACTS.md, fix what doesn't match, and show me a short plan for milestone 2. Wait for my yes.
+
+After that, work through the plan one milestone at a time. Commit each finished task. Stop and ask me only for a spec
+change, a new dependency, anything outside this folder, or something only I can do, such as sign-ins.
+```
+
+## Every session after that
+
+Open the folder in either tool and say **"continue"**. `AGENTS.md` makes it read `docs/STATUS.md` first. If you ever have
+to explain the project again, that's a bug in mamac: write it down, it's what the trials are for.
+
+One tool at a time: finish or pause in one before you continue in the other.
+
+## What you need
+
+| When | What |
+|---|---|
+| Now | Node 22+, git, Claude Code |
+| Milestone 1 | OpenCode, to check the second half |
+| Milestone 5 | Your Notion, to try the optional skill. You sign in through the tool's own window |
+| Milestone 8 | One or two of your real projects for the trials, ideally one in Python |
+| Milestone 9 | A GitHub repo and an npm account with two-factor sign-in |

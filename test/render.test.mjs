@@ -173,4 +173,16 @@ describe('the kit', () => {
     expect(block).toContain('docs/STATUS.md');
     for (const h of ['## Commands', '## Conventions', '## Project rules']) expect(after).toContain(h);
   });
+
+  it('keeps the block short, because it loads in every session', () => {
+    const block = fs.readFileSync(path.join(KIT_DIR, 'AGENTS.md'), 'utf8').match(/<!-- mamac:start[\s\S]*<!-- mamac:end -->/)[0];
+    expect(block.split('\n').length).toBeLessThanOrEqual(60);
+    for (const start of ['idea', 'document', 'code', 'described']) expect(block).toContain(`\`${start}\``);
+  });
+
+  it('uses the current names of the private files everywhere', () => {
+    const files = fs.readdirSync(KIT_DIR, { recursive: true }).filter((f) => f.endsWith('.md'));
+    for (const f of files) expect(fs.readFileSync(path.join(KIT_DIR, f), 'utf8'), f).not.toMatch(/mamac\/(identity|projects)\.md/);
+    expect(fs.readFileSync(path.join(KIT_DIR, '..', '.gitignore'), 'utf8')).toMatch(/mamac\/IDENTITY\.md\r?\nmamac\/EXPERIENCE\.md/);
+  });
 });

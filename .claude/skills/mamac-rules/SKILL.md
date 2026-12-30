@@ -25,8 +25,8 @@ Rules like "never push without asking" or "don't read the data folder" should be
 
 1. `mamac/safety.json`: add to `allow`, `ask` or `deny`, under `run` (commands) or `read` (paths). `edit` paths can only
    go under `ask` or `deny`.
-2. `.claude/settings.json`, under `permissions`: `Bash(git push *)` for a command, `Read(data/**)` for reading,
-   `Edit(data/**)` for editing. Deny beats ask, ask beats allow.
+2. `.claude/settings.json`, under `permissions`: `Bash(git push *)` **and** `PowerShell(git push *)` for a command, because each covers
+   only its own terminal. `Read(**/data/**)` for reading, `Edit(**/data/**)` for editing. Deny beats ask, ask beats allow.
 3. `opencode.jsonc` or `opencode.json`, in the `permissions` array:
    `{ "action": "shell", "resource": "git push *", "effect": "ask" }`. The last matching rule wins, so keep the order
    allow, ask, deny.

@@ -9,8 +9,6 @@ coverage/
 !.env.example
 
 # mamac:start
-mamac/identity.md
-mamac/projects.md
 mamac/IDENTITY.md
 mamac/EXPERIENCE.md
 .claude/settings.local.json

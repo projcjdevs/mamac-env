@@ -1,5 +1,6 @@
 # Context
 
-Drop raw materials here: notes, briefs, research, screenshots, exported chats. Then run `/mamac-project docs/context/`.
+Raw materials for this project: notes, briefs, research, screenshots, exported chats. Tell your AI to read them, or point it to a file
+anywhere else on your computer.
 
-Keep out anything secret or anything you wouldn't want in the repository.
+What you keep here goes to GitHub with the project, so leave out anything secret or private.

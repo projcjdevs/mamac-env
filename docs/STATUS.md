@@ -24,8 +24,8 @@ This repo's own environment is made that way (`npm run env`).
 
 ## Watch out for
 
-- **The kit and the code are behind the spec.** They still use `identity.md` and `projects.md`, rate models, and treat "no idea" as the
-  main start. Milestones 2 and 4 fix that. Until then, the spec is the target, not a description of what exists.
+- **The code is behind the spec:** it still rates models (milestone 4), and setup doesn't exist (milestone 5). The Notion skill is a first
+  draft (milestone 6). Templates, the other skills and the agents match the spec since milestone 2.
 - **Today's rules have gaps:** in OpenCode the AI can still read `.env` through the terminal, and PowerShell commands slip past in Claude
   Code. The guard script and the new rules in milestone 4 close them. This repo has the same gaps until then.
 - No Notion or other connections before milestone 6: the flow has to feel right first.

@@ -1,9 +1,9 @@
 ---
 description: >-
-  Write or update the project overview in docs/PROJECT.md from the user's
-  materials (a folder, files, links) or from the current conversation. Use when
-  the user has explained or brainstormed what they are building and wants it
-  saved as project context.
+  Write or update the project overview in docs/PROJECT.md from a document, a
+  folder, links, existing code, docs/IDEA.md or the current conversation. Use
+  when the user brings a brief or notes, wants an existing codebase understood,
+  or has explained what they are building.
 ---
 
 Load the mamac-project skill and follow it.

@@ -37,10 +37,10 @@ The formats match the docs, but almost nothing has been tried live. Everything d
 Skills and agents are text files, so this can be tried before setup exists, in a scratch folder. Use handwritten context files; no
 connections yet.
 
-- [ ] Rename to `mamac/IDENTITY.md` and `mamac/EXPERIENCE.md` in `kit/`, the skills and the code; run `npm run env`
-- [ ] Bring the kit in line with the spec: `AGENTS.md` block (map, start by the chosen way, older rules win, app creation), `STATUS.md`
+- [x] Rename to `mamac/IDENTITY.md` and `mamac/EXPERIENCE.md` in `kit/`, the skills and the code; run `npm run env`
+- [x] Bring the kit in line with the spec: `AGENTS.md` block (map, start by the chosen way, older rules win, app creation), `STATUS.md`
       for existing code, "done when" and files per task in `PLAN.md`, `(saved: …)`
-- [ ] Update the skills and agents: outside files, one step from idea to plan, settling an existing `AGENTS.md`, the team rules
+- [x] Update the skills and agents: outside files, one step from idea to plan, settling an existing `AGENTS.md`, the team rules
 - [ ] Charles gets his two private files, drafted from his materials
 - [ ] Try **no idea**: does it feel like `FLOW.md`?
 - [ ] Try **a document** from outside the folder, including one written by someone else

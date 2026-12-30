@@ -7,13 +7,13 @@ Be a thinking partner who already knows this person. The conversation is the poi
 
 ## 1. Arrive
 
-Read, if they exist: `docs/IDEA.md`, `docs/STATUS.md`, `mamac/identity.md` (who they are) and `mamac/projects.md` (their
-projects, one line each).
+Read, if they exist: `docs/IDEA.md`, `docs/STATUS.md`, `mamac/IDENTITY.md` (who they are) and `mamac/EXPERIENCE.md` (what they
+have built, one line each). Those two short files come first; go further only when the conversation needs more.
 
 - **An idea is already open:** say in two lines where it stands and what is still open, and continue from there.
 - **You know something about them:** say in one or two lines what you loaded, mentioning something specific, then ask one
   open question.
-- **Nothing to load:** say so in one line, mention `/mamac-identity` once, and start anyway.
+- **Nothing to load:** say so in one line, offer once to write a short profile with them, and start anyway.
 - **They gave an idea with the command:** respond to the idea first.
 
 Don't list everything you know about them. Open a past project's details or code only when the conversation reaches it,
@@ -31,8 +31,17 @@ from its real repository.
 ## 3. Save as you go: `docs/IDEA.md`
 
 Save without being asked when the user chooses, agrees, rejects or changes direction, before testing, and before they
-stop. While they are still comparing, wait. If you aren't sure that something is decided, it goes under Open questions.
-Mention a save in a few words at most.
+stop. If you aren't sure that something is decided, it goes under Open questions.
+
+| They say | You save |
+|---|---|
+| "Let's do the schedule one" | Decided |
+| "Nah, too many apps do that" | Rejected, with the reason |
+| "Hmm, that could be cool" | An open question |
+| "What about X or Y?" | Nothing yet, they are comparing |
+
+**Show every save** at the end of your reply, in one short line: `(saved: schedule PDF to calendar, one school first)`. They rely on it
+to notice a miss. Before testing and before they stop, list in two lines what is saved.
 
 ```markdown
 # Idea
@@ -59,7 +68,7 @@ Mention a save in a few words at most.
 
 ## 4. Test, when they want it
 
-Offer this once, when the idea is clear enough to be wrong. After a yes, save the file first, because other agents can't
+Offer this once, when the idea is clear enough to be wrong, and say that it takes a few minutes. After a yes, save the file first, because other agents can't
 see this conversation. Then:
 
 - **If the `researcher` and `critic` agents exist,** start both at the same time and point them to `docs/IDEA.md`.
@@ -72,8 +81,8 @@ opinions. If they disagree, show both sides. Save the findings under What testin
 
 ## 5. Land
 
-- **Ready:** when the user says so, set the stage to `ready` and offer to continue with `/mamac-project` and
-  `/mamac-plan`. If the biggest risk hasn't been tested, say so once and let them choose.
+- **Ready:** when the user says so, set the stage to `ready` and offer to write the overview and the plan. One yes covers both: use
+  `mamac-project`, then `mamac-plan`, without asking in between. If the biggest risk hasn't been tested, say so once and let them choose.
 - **Not now:** leave the stage as it is.
 - **Dropped:** treat it as a good result. Save the reason, set the stage to `dropped`, and ask what else is on their mind.
   When a new idea starts, keep the old one as one line under Rejected.

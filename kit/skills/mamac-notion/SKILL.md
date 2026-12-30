@@ -6,7 +6,7 @@ argument-hint: "[empty, or a link to your Projects database]"
 Every fact has one home. Notion is the home of who the user is and the list of **all** their projects, so those come in.
 The repository is the home of this project, so its status goes out.
 
-_First draft: the user flow comes first, connections are refined later._
+_First draft. It is rewritten in milestone 6 to match `docs/NOTION.md`._
 
 ## 1. Connect
 
@@ -34,15 +34,15 @@ Take the values from `docs/PROJECT.md`, `docs/PLAN.md` and `docs/STATUS.md`: Sum
 first open task. If the row exists (`notion.page` in the config, or the same name), update it, and ask first if someone
 changed those values in Notion since the last update.
 
-Show the values before writing the first time. Don't send anything from `mamac/identity.md` or `docs/context/`.
+Show the values before writing the first time. Don't send anything from `mamac/IDENTITY.md` or `docs/context/`.
 
 ## 4. Bring their context in
 
 Fill the two private files that the other skills read. Show a short summary before replacing what is there.
 
-- `mamac/identity.md` from the user's profile page, in the format of the `mamac-identity` skill. Ask which page it is the
+- `mamac/IDENTITY.md` from the user's profile page, in the format of the `mamac-identity` skill. Ask which page it is the
   first time.
-- `mamac/projects.md` from the Projects database: one line per project with name, status, what it is, stack and repo link.
+- `mamac/EXPERIENCE.md` from the Projects database: one line per project with name, status, what it is, stack and repo link.
   Newest first. No code and no details; those are opened from the repository when needed.
 
 Check that both files are in `.gitignore`.

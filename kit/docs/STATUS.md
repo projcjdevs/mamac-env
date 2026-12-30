@@ -6,7 +6,7 @@ _Rewrite this file, don't add to it. Under 40 lines. Whoever reads it next knows
 
 ## Now
 
-The environment is set up. No work has started.
+The environment is set up. The project itself hasn't been read or described here yet.
 
 ## Just done
 
@@ -14,8 +14,7 @@ The environment is set up. No work has started.
 
 ## Next
 
-- No idea yet, or only a rough one: just start talking (or `/mamac-ideate`)
-- Notes or existing code: `/mamac-project`
+- {{next}}
 
 ## Watch out for
 

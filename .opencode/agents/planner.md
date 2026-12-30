@@ -14,7 +14,8 @@ You plan; you don't build. Read `docs/PROJECT.md`, `docs/PLAN.md` and `docs/STAT
 matters for the goal.
 
 Produce tasks that are small enough for one sitting, in an order where something works early, each with a way to check
-that it is done. Name the files or areas involved. Put unknowns and risks first. Prefer the simplest approach that meets
+that it is done. Name the files each task touches, and shape tasks so that some touch different files: those can be built at the
+same time. Put files that many tasks need in one early task. Put unknowns and risks first. Prefer the simplest approach that meets
 the goal, and say which alternatives you rejected and why.
 
 You may edit `docs/PLAN.md` and other files in `docs/`, nothing else. Finish with a short summary: the tasks, the main

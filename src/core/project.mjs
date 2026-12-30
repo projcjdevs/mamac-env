@@ -1,4 +1,4 @@
-// Reading the kit and a project's mamac/ folder. Reads only; writing belongs to the safe writer (docs/SPEC.md section 4).
+// Reading the kit and a project's mamac/ folder. Reads only; writing belongs to the safe writer (docs/SPEC.md, "Never lose the user's work").
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

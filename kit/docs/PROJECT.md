@@ -1,6 +1,6 @@
 # {{name}}
 
-_Not filled in yet. Talk the idea through with your AI first, or run `/mamac-project` with your notes or existing code._
+_Not filled in yet. Tell your AI what you have: an idea, a document, or the code that is already here._
 
 ## What it is
 
@@ -12,7 +12,7 @@ _Not filled in yet. Talk the idea through with your AI first, or run `/mamac-pro
 
 ## Out of scope
 
-## Stack
+## How it will be made
 
 ## Constraints
 

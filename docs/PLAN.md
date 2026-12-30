@@ -21,13 +21,14 @@ moment to find out what feels wrong.
 The formats match the docs, but almost nothing has been tried live. Everything depends on this.
 
 - [x] Update Vitest (approved; removes three security warnings in a tool only we use). Run all tests
-- [ ] Claude Code: a skill runs, an agent runs, reading a made-up `.env` is blocked, `git push` asks. Loading was already seen
-- [ ] OpenCode: loading, then the same four checks
-- [ ] Windows: which terminal each tool uses, and whether the command rules match there
-- [ ] Try the **status script** in each tool: can it send the AI back once?
-- [ ] Try the **guard script** in each tool: can it block an action, and what happens when the script fails?
-- [ ] Run two agents at once in each tool
-- [ ] Record results in `FACTS.md`; adjust `SAFETY.md` and `TEAM.md` where reality differs
+- [x] Claude Code: a skill runs, an agent runs, reading a made-up `.env` is blocked, `git push` asks. Loading was already seen
+- [x] OpenCode: loading, then the same four checks
+- [x] Windows: which terminal each tool uses, and whether the command rules match there
+- [x] Try the **status script** in each tool: can it send the AI back once?
+- [x] Try the **guard script** in each tool: can it block an action, and what happens when the script fails?
+- [x] Run two agents at once in each tool
+- [x] Record results in `FACTS.md`
+- [ ] Adjust the spec where reality differs (waiting for Charles's yes)
 
 ## 2. Starting from you
 

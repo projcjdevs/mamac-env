@@ -13,20 +13,22 @@ This repo's own environment is made that way (`npm run env`).
 
 ## Just done
 
-- Reviewed the whole design with Charles, one step at a time. Decisions V1-39 to V1-70
-- Rewrote the README, project, flow, spec, plan and roadmap; added CLI, NOTION, TEAM, SAFETY and ARCHITECTURE
-- Added CONTRIBUTING, SECURITY, CHANGELOG and the GitHub templates
+- The design review with Charles: decisions V1-39 to V1-73, and all documents rewritten
+- Milestone 1, tried live in both tools: skills, agents, rules, two agents at once, and test versions of both scripts. All work. Results in
+  `docs/FACTS.md`, "Seen live in milestone 1"
+- Vitest updated to 5.1.2
 
 ## Next
 
-- Milestone 1 in `docs/PLAN.md`, **after Charles says "start milestone 1"**. Its first task is the approved Vitest update.
+- Charles's yes to small spec changes that milestone 1 showed (SAFETY, TEAM, SPEC sections 2 and 10)
+- Then milestone 2, "Starting from you". It needs a resume or a few sentences about Charles, a document, and some code to try
 
 ## Watch out for
 
 - **The kit and the code are behind the spec.** They still use `identity.md` and `projects.md`, rate models, and treat "no idea" as the
   main start. Milestones 2 and 4 fix that. Until then, the spec is the target, not a description of what exists.
-- Seen loading live in Claude Code: `AGENTS.md`, six agents, the skills and the deny rules. Blocking wasn't tried. Nothing was tried in
-  OpenCode.
+- **Today's rules have gaps:** in OpenCode the AI can still read `.env` through the terminal, and PowerShell commands slip past in Claude
+  Code. The guard script and the new rules in milestone 4 close them. This repo has the same gaps until then.
 - No Notion or other connections before milestone 6: the flow has to feel right first.
 - `scripts/env.mjs` overwrites generated files, so it is only for this repo. Change `kit/`, then run `npm run env`.
 - This repository is public. Private files stay out of git, and personal details out of `docs/`.

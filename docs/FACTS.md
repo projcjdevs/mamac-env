@@ -72,8 +72,40 @@ date. "Live" means seen working in a real session, which counts more than the do
 | The name `mamac-env` is free | 2026-12-29 |
 | GitHub Actions can publish without a stored token (trusted publishing); the package must exist first | 2026-12-21 |
 
-## Unknown, to settle in milestone 1
+## Seen live in milestone 1
 
-- Which shell tool each harness uses on Windows, and whether the command rules match it.
-- Whether the value OpenCode matches for `read` is relative or absolute. The adapter emits both forms.
-- Whether OpenCode can send the AI back when it wants to stop, and whether it runs several agents at once.
+30 December 2026, Windows 11, Claude Code 2.1.358 and OpenCode 2.5.1, in throwaway folders with a made-up password file. Both tools ran
+without a person at the keyboard (`claude -p`, `opencode run`), where a question to the user shows up as a refusal. In Claude Code, all
+commands were allowed first, so that only our rules could stop them. Models: Haiku and Sonnet; in OpenCode a free model, without
+signing in.
+
+| What | Claude Code | OpenCode |
+|---|---|---|
+| Skills and agents load | yes, five skills and six agents | yes |
+| A skill runs, typed as `/mamac-rules` | yes | yes, also when asked for in words |
+| Two agents at once | yes | yes, in the background |
+| Reading `.env` with the read tool | blocked | blocked |
+| Reading `.env` through the terminal (`cat`, `Get-Content`) | blocked | **not blocked: it showed the fake password** |
+| `git push`, `rm -rf` in Bash | asks | asks |
+| `git push` in PowerShell | **not caught** by a `Bash(...)` rule; asks with a `PowerShell(...)` rule | asks |
+| `rm -fr` | **not caught**; asks with its own rule | not tried |
+| `Remove-Item` in PowerShell | **not caught**; asks with `PowerShell(Remove-Item *)`, which also covers `rm -r -fo` | **not caught**; asks with `Remove-Item *`, and `rm *` covers the short form |
+| Guard script blocks `.env`, `.env.prod`, `.env.test` and an app creator's `--overwrite`, and lets `.env.example` through | yes, in all terminals | yes (`.env.test` not tried) |
+| Status script sends the AI back once, and it updates `STATUS.md` | yes. It declined when the user had said "do nothing else" | yes |
+| A guard script that crashes or is missing | work continues | work continues if it crashes while loading. **If it crashes during a check, that action is blocked**, unless the script catches its own errors |
+
+How the scripts are connected:
+
+- **Claude Code:** `hooks` in `.claude/settings.json`, with `"command": "node"` and `"args": ["${CLAUDE_PROJECT_DIR}/mamac/scripts/…"]`.
+  `PreToolUse` answers with `permissionDecision: "deny"`. `Stop` answers with `decision: "block"` and a reason; `stop_hook_active` tells the
+  script that it already did so.
+- **OpenCode:** one plugin file in `.opencode/plugins/`, a plain `export default { id, setup(ctx) }` that needs no package.
+  `ctx.permission.hook("evaluate", …)` sets `effect` to `deny`. For the status, it listens for `session.execution.succeeded` and sends a
+  message with `ctx.session.prompt`. Source: opencode.ai/docs/build/plugins/server
+
+Terminals on Windows:
+
+- **Claude Code** offers the AI both Bash and PowerShell.
+- **OpenCode** uses PowerShell, or Bash when it was started from Git Bash.
+
+Not tried: the question as a person sees it on screen, macOS and Linux, and other models.

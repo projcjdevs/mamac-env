@@ -4,35 +4,39 @@ _Model-Agnostic, Multi-Agent Coding environment. Short name: mamac, as in the `/
 
 ## What it is
 
-One command that prepares any project folder for AI-assisted development in Claude Code and OpenCode: a structure,
-context files, skills and safety rules both tools share, added without overwriting anything already there.
+> **mamac-env is a model-agnostic, multi-agent coding environment that one command sets up, and it already knows you and
+> your past work. You never start from scratch, whatever AI tool you use.**
 
-Think of it as create-vite for the AI side of a project. It is an **environment**, not an agent and not a tool that
-controls agents.
+One command prepares a folder for AI-assisted development in Claude Code and OpenCode: structure, context files, skills,
+agents and safety rules that both tools share, added without overwriting anything. Then you open either tool and start, even
+without an idea: it knows who you are and what you've built, helps you find and test an idea, and turns it into a plan.
+
+It is an **environment** that agents work in. It is not an agent itself, and not a tool that controls agents.
 
 ## Who it is for
 
-Developers who use more than one AI coding tool, or might switch, and are tired of explaining their project again in each
-one. It must work for any language: web apps, CLIs, Python, notebooks. It is not tailored to its author.
+Developers who start projects often, use more than one AI coding tool or might switch, and are tired of beginning from zero. It must work for any language: web apps, CLIs, Python, notebooks. It is not tailored to its author.
 
 Charles (the author) is the first user: a student developer and Notion Campus Leader in the Philippines, on Windows, using
 Claude Code and OpenCode.
 
-## The problem
+## The problem: the same three things, again, for every project
 
-- Claude Code and OpenCode want the same things in different files and formats, so setups drift apart.
-- Every session starts from zero unless someone writes the context down where the AI looks for it.
-- Ideas get worked out in a chat and then get lost instead of becoming a project overview and a plan.
-- Existing templates overwrite files, assume one language, or force a heavy workflow.
+1. **Context.** You explain who you are, what you've built and what you're working on, in every project and every tool.
+2. **Ideation.** Ideas get worked out in a chat that knows nothing about you, and then the reasoning gets lost.
+3. **The framework.** Rules, skills, agents and settings are rebuilt each time, in two formats that drift apart.
+
+mamac-env prepares all three with one command.
 
 ## What makes it different
 
-- **Sets up the whole environment**, not only a rules file, and never overwrites the user's work.
-- **A context layer**: skills turn materials or an ideation chat into an overview and a plan that every later session reads.
-- **Seamless switching**: `docs/STATUS.md` is the handoff, kept current by a rule instead of a command to remember.
-- **Light by default**: agents, identity, Notion and safety are optional and can be switched off.
+- **The start isn't empty.** Your profile and past projects are there before you have an idea.
+- **Ideas survive.** What you decide and reject is saved as you talk, and agents can test it because it is written down.
+- **The whole environment**, for both tools, from one source, without ever overwriting the user's work.
+- **Seamless switching.** The files are the handoff, kept current by a rule instead of a command to remember.
+- **Light and optional.** Agents, identity, Notion and safety can each be left out.
 
-Similar tools and how they compare: `context/landscape.md`.
+Similar tools, and what research says about setups like this: `context/landscape.md`.
 
 ## Principles
 
@@ -43,6 +47,7 @@ Similar tools and how they compare: `context/landscape.md`.
 5. Every fact has one home. `AGENTS.md` points; it doesn't repeat.
 6. Any language, any framework.
 7. Use open standards: AGENTS.md, Agent Skills, MCP.
+8. Load little, open more when needed.
 
 ## Words
 

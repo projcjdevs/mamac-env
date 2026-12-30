@@ -24,13 +24,33 @@ Checked December 2026. Re-check before launch; this space moves monthly.
 - **GitHub Spec Kit**, **OpenSpec**, **GSD (Get Shit Done)**, **Kiro**: spec-first workflows.
 - Claude Code's own subagents, agent teams and worktrees; OpenCode's agents and commands.
 
-## What mamac-env v1 does differently
+## Closest so far (found 30 December 2026; docs read, not tried)
 
-- **rulesync and similar tools** keep rules you already wrote in sync, from their own source folder. mamac-env sets up the
-  whole environment, including the parts you haven't written yet, and fits into folders that already have files.
-- **BMAD, Spec Kit and similar** bring a way of working. mamac-env brings a place to work, and stays out of how you do it.
-- **The context layer** is the part to be best at: an overview, a plan and a status that come from your materials or chat,
-  and that every tool reads. If those skills aren't good, mamac-env is only a template.
+- **create-ai-native-project** (GeekyAnts, MIT, npm, since July 2026). An interactive command for Claude Code, Codex, OpenCode
+  and Cline that works in new and existing projects without overwriting. Adds instructions, skills, agents, MCP servers, and
+  also code boilerplate, Docker and CI. Its README mentions no profile, ideation, plan or status handoff.
+  https://www.npmjs.com/package/create-ai-native-project
+- **SpecWeave**. `handoff` and `pickup` commands move a task between Claude Code, OpenCode and Codex. Installed globally, with
+  its own task-based way of working. https://spec-weave.com/docs/guides/switch-claude-code-to-opencode/
+- **ai-memory** (akitaonrails, MIT). Shared memory and handoffs for 20+ tools through a background service and hooks. Windows
+  is experimental. https://ohmyopencodeslim.com/guides/ai-memory-coding-agents
 
-Honest risk: both tools keep adding features of their own. Claude Code already reads `AGENTS.md` by itself in recent
-versions. mamac-env stays thin and drops a piece when a tool does it better.
+## What research says about context files
+
+- ETH Zurich (arXiv 2602.11988): AI-written context files made no significant difference to success and raised cost by 20% or
+  more. Developer-written ones did better than AI-written ones. Repository overviews didn't help agents find files. Advice:
+  write only what isn't documented elsewhere. Python only.
+- SMU, Heidelberg and others (arXiv 2601.20404): in 124 pull requests, `AGENTS.md` went with about 29% less median runtime and
+  17% fewer output tokens.
+- Nothing found on ideation with personal context, or on switching tools without re-explaining. Our trials have to show that.
+
+So: don't promise better code. Promise not starting over.
+
+## What mamac-env does differently
+
+- **It starts from the person.** The tools above assume the project is already decided.
+- **It keeps the reasoning.** Idea, tests, decisions and plan are files that any tool can continue from.
+- **It is the whole environment, and light.** Both tools' setup from one source, no background service, no boilerplate.
+
+Honest risks: one-command setup alone is not new, and both tools keep adding features. If ideation and handoff aren't
+clearly better than a plain chat, mamac-env is only a template. It stays thin and drops a piece when a tool does it better.

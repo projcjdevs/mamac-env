@@ -1,12 +1,12 @@
 # {{name}}
 
-_Not filled in yet. Run `/mamac-project` with your materials, or after talking the idea through with your AI._
+_Not filled in yet. Talk the idea through with your AI first, or run `/mamac-project` with your notes or existing code._
 
 ## What it is
 
 ## Who it is for
 
-## The problem it solves
+## Why it is worth building
 
 ## What it does
 

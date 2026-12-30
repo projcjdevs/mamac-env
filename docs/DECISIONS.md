@@ -41,3 +41,29 @@ Append only. To change one, add a new entry that names the old one. The 43 decis
 | ID | Decision | Why |
 |---|---|---|
 | V1-24 | The project, npm package and command are called **mamac-env** (`npx mamac-env`). The skills stay `/mamac-…` and the settings folder stays `mamac/`. Replaces the command name in V1-02 | Charles's choice; matches the GitHub repo, and says what it is: an environment |
+
+## 30 December 2026
+
+Agreed with Charles:
+
+| ID | Decision | Why |
+|---|---|---|
+| V1-25 | mamac-env stays an agentic coding environment. What it must solve is the repetition at the start of every project: context, ideation, and rebuilding the setup. One command prepares all three | The original problem; setup alone already exists elsewhere |
+| V1-26 | Starting without an idea is a main flow, described in `docs/FLOW.md` | Charles often starts that way |
+| V1-27 | `/mamac-ideate` and `docs/IDEA.md` are part of v1. Adds to V1-08. It isn't the start skill V1-06 rejected: it is never needed to resume | Ideas and their reasons survive the chat, and agents can read them |
+| V1-28 | The user's profile and project list come in; this project's status goes out. Changes V1-10. Each fact still has one home | Notion is the home of the person, the repo of the project |
+| V1-29 | The starter team is six: researcher and critic join planner, builder, reviewer and tester. Changes V1-11; the default is still none | Testing an idea needs evidence and opposition |
+| V1-30 | Research and critique can overlap; planning comes after | Planning a changing idea wastes work |
+| V1-31 | `AGENTS.md` holds only what can't be worked out from the code. Sharpens V1-07 | Research: extra context costs more and doesn't help |
+| V1-32 | The trials include a run without mamac-env | Otherwise nobody knows whether it helps |
+| V1-33 | The flow comes before connections; research services come in v2 | It has to feel right first |
+
+Made while writing (Charles can overrule):
+
+| ID | Decision | Why |
+|---|---|---|
+| V1-34 | Skills read the user's context only from `mamac/identity.md` and `mamac/projects.md`, both out of git | Any source can fill them; the flow doesn't depend on one |
+| V1-35 | Ideation starts by itself when there is no project yet; the slash command is optional | "One command only" |
+| V1-36 | An idea is saved when the user chooses, agrees, rejects or changes direction; unsure points are open questions | The AI's suggestion must not become the user's decision |
+| V1-37 | Read-only agents report back; the main session writes | Two agents never write one file |
+| V1-38 | Without Notion, a profile can be brought from another project's `mamac/` folder, until v2 shares it | Keeps V1-01: nothing global in v1 |

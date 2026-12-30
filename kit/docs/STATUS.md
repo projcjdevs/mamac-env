@@ -14,7 +14,8 @@ The environment is set up. No work has started.
 
 ## Next
 
-- Describe the project with `/mamac-project`
+- No idea yet, or only a rough one: just start talking (or `/mamac-ideate`)
+- Notes or existing code: `/mamac-project`
 
 ## Watch out for
 

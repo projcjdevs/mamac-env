@@ -3,6 +3,6 @@
   "project": { "name": "mamac-env", "kind": "cli", "stacks": ["node"] },
   "safety": "basic",
   "agents": "starter",
-  "identity": false,
+  "identity": true,
   "notion": { "enabled": false, "database": null, "page": null }
 }

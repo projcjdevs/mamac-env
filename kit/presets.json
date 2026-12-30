@@ -47,6 +47,6 @@
     "python": { "label": "Python project", "conventions": [] },
     "data": { "label": "Data or notebooks", "conventions": ["Keep raw data unchanged; write results to a separate folder."] },
     "other": { "label": "Something else", "conventions": [] },
-    "unsure": { "label": "Not sure yet", "conventions": [] }
+    "unsure": { "label": "I don't have an idea yet", "conventions": [] }
   }
 }

@@ -1,10 +1,12 @@
 ---
 name: mamac-notion
-description: "Create or update this project's row in the user's Notion Projects database: status, summary, stack and next step. Use when the user asks to track or sync the project in Notion."
+description: "Connect the project to the user's Notion: bring their profile and project list in, and keep this project's row in their Projects database current. Use when the user asks to load, track or sync with Notion."
 argument-hint: "[empty, or a link to your Projects database]"
 ---
-Notion shows where **all** of the user's projects stand. The repository stays the source of truth for this one, so this
-only goes one way: from the files here to Notion.
+Every fact has one home. Notion is the home of who the user is and the list of **all** their projects, so those come in.
+The repository is the home of this project, so its status goes out.
+
+_First draft: the user flow comes first, connections are refined later._
 
 ## 1. Connect
 
@@ -34,6 +36,18 @@ changed those values in Notion since the last update.
 
 Show the values before writing the first time. Don't send anything from `mamac/identity.md` or `docs/context/`.
 
-## 4. Finish
+## 4. Bring their context in
 
-Save the database and page IDs in `mamac/config.json` under `notion`. Reply with the link to the row.
+Fill the two private files that the other skills read. Show a short summary before replacing what is there.
+
+- `mamac/identity.md` from the user's profile page, in the format of the `mamac-identity` skill. Ask which page it is the
+  first time.
+- `mamac/projects.md` from the Projects database: one line per project with name, status, what it is, stack and repo link.
+  Newest first. No code and no details; those are opened from the repository when needed.
+
+Check that both files are in `.gitignore`.
+
+## 5. Finish
+
+Save the IDs in `mamac/config.json` under `notion` (`database`, `page`, `profile`). Reply with the link to the row and what
+was brought in.

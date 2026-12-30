@@ -8,7 +8,7 @@ const PACKAGE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const KIT_DIR = path.join(PACKAGE_DIR, 'kit');
 export const VERSION = JSON.parse(fs.readFileSync(path.join(PACKAGE_DIR, 'package.json'), 'utf8')).version;
 
-export const CORE_SKILLS = ['mamac-project', 'mamac-plan', 'mamac-rules'];
+export const CORE_SKILLS = ['mamac-ideate', 'mamac-project', 'mamac-plan', 'mamac-rules'];
 
 /** The skills a project gets, from its choices. */
 export const skillsFor = (config = {}) => [

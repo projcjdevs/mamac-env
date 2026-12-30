@@ -44,6 +44,7 @@ describe('the simplest setup: no agents, no Notion', () => {
   it('writes only commands for the core skills and the permissions', () => {
     expect(out().paths.sort()).toEqual([
       '.claude/settings.json',
+      '.opencode/commands/mamac-ideate.md',
       '.opencode/commands/mamac-plan.md',
       '.opencode/commands/mamac-project.md',
       '.opencode/commands/mamac-rules.md',
@@ -102,7 +103,7 @@ describe('safety', () => {
 describe('agents', () => {
   it('writes the starter team for both tools', () => {
     const { paths } = out({ agents: 'starter' });
-    for (const id of ['planner', 'builder', 'reviewer', 'tester']) {
+    for (const id of ['researcher', 'critic', 'planner', 'builder', 'reviewer', 'tester']) {
       expect(paths).toContain(`.claude/agents/${id}.md`);
       expect(paths).toContain(`.opencode/agents/${id}.md`);
     }
@@ -118,10 +119,20 @@ describe('agents', () => {
     expect(matter(none.files.find((f) => f.path === '.claude/agents/builder.md').content).data.model).toBe('inherit');
   });
 
-  it('keeps the reviewer read-only in both tools', () => {
+  it('keeps the reviewer, researcher and critic read-only in both tools', () => {
     const r = out({ agents: 'starter' });
-    expect(r.head('.claude/agents/reviewer.md').tools).not.toMatch(/Edit|Write/);
-    expect(r.head('.opencode/agents/reviewer.md').permissions).toContainEqual({ action: 'edit', resource: '*', effect: 'deny' });
+    for (const id of ['reviewer', 'researcher', 'critic']) {
+      expect(r.head(`.claude/agents/${id}.md`).tools).not.toMatch(/Edit|Write/);
+      expect(r.head(`.opencode/agents/${id}.md`).permissions).toContainEqual({ action: 'edit', resource: '*', effect: 'deny' });
+    }
+  });
+
+  it('gives the researcher and critic the web, but no commands', () => {
+    const r = out({ agents: 'starter' });
+    for (const id of ['researcher', 'critic']) {
+      expect(r.head(`.claude/agents/${id}.md`).tools).toMatch(/WebSearch/);
+      expect(r.head(`.claude/agents/${id}.md`).tools).not.toMatch(/Bash/);
+    }
   });
 
   it('uses only tool names both adapters know', () => {
@@ -148,7 +159,7 @@ describe('optional extras', () => {
 describe('the kit', () => {
   it('has a description for every skill, short enough for both tools', () => {
     const names = fs.readdirSync(path.join(KIT_DIR, 'skills'));
-    expect(names).toHaveLength(5);
+    expect(names).toHaveLength(6);
     for (const s of readSkills(path.join(KIT_DIR, 'skills'), names)) {
       expect(s.description.length, s.name).toBeGreaterThan(40);
       expect(s.description.length, s.name).toBeLessThan(1024);

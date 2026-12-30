@@ -8,14 +8,14 @@ const notBuilt = (what, milestone) => () => {
 };
 
 const program = new Command('mamac-env')
-  .description('Prepares any project folder for Claude Code and OpenCode, without overwriting your files.')
+  .description('A coding environment for Claude Code and OpenCode that already knows you. Never overwrites your files.')
   .version(VERSION)
   .option('--dry-run', 'show what would happen and write nothing')
   .option('--yes', 'take the defaults without asking')
-  .action(notBuilt('Setup', 4));
+  .action(notBuilt('Setup', 5));
 
-program.command('doctor').description('check the machine and the setup').action(notBuilt('doctor', 7));
-program.command('guide').description('how to use your environment').action(notBuilt('guide', 7));
+program.command('doctor').description('check the machine and the setup').action(notBuilt('doctor', 8));
+program.command('guide').description('how to use your environment').action(notBuilt('guide', 8));
 
 program.parseAsync().catch((err) => {
   console.error(`mamac-env: ${err.message}`);

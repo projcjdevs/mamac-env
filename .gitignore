@@ -10,5 +10,6 @@ coverage/
 
 # mamac:start
 mamac/identity.md
+mamac/projects.md
 .claude/settings.local.json
 # mamac:end

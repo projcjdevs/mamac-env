@@ -1,30 +1,34 @@
 # mamac-env
 
-One command that prepares any project folder for Claude Code and OpenCode, without overwriting the user's files. This
-repository builds it, and uses its own environment while doing so.
+A model-agnostic, multi-agent coding environment that one command sets up, and that already knows the user and their past
+work. This repository builds it, and uses its own environment while doing so.
 
 <!-- mamac:start (managed by mamac-env; edits in this block are replaced on update) -->
 ## Where the context lives
 
-Read `docs/STATUS.md` at the start of every session. Open the others when the task needs them.
+Read `docs/STATUS.md` at the start of every session. Open the others when the task needs them. Some may not exist.
 
 | File | What it tells you |
 |---|---|
 | `docs/STATUS.md` | Where things stand, what's next, notes from the last session |
+| `docs/IDEA.md` | The idea while it is being worked out; afterwards, how it came about |
+| `docs/PROJECT.md` | What is being built, for whom and why. Wins over `IDEA.md` |
 | `docs/PLAN.md` | Milestones and tasks |
-| `docs/PROJECT.md` | What is being built, for whom and why |
 | `docs/context/` | Raw materials: notes, research, references |
-| `mamac/identity.md` | Who the user is and how they like to work (may not exist) |
+| `mamac/identity.md` | Who the user is and how they like to work. Private |
+| `mamac/projects.md` | The user's other projects, one line each. Private |
 
 ## Working rules
 
 1. **Keep the plan and status current.** When you finish a piece of work, or before you stop, tick `docs/PLAN.md` and
    rewrite `docs/STATUS.md`. The next session may be a different AI tool that knows nothing but these files.
-2. Check before you claim: run the commands below and say what you ran.
-3. Never read, print or commit secrets such as `.env` files and keys.
-4. Ask before installing dependencies, deleting things you didn't create, or pushing.
-5. If two of these files disagree, or a request conflicts with them, say so instead of guessing.
-6. Don't edit files in `.opencode/agents/`, `.opencode/commands/` or `.claude/agents/` by hand when they come from
+2. **No project yet?** If `docs/PROJECT.md` isn't filled in and the user wants to think or build something new, use the
+   `mamac-ideate` skill.
+3. Check before you claim: run the commands below and say what you ran.
+4. Never read, print or commit secrets such as `.env` files and keys. Keep what the private files say out of git.
+5. Ask before installing dependencies, deleting things you didn't create, or pushing.
+6. If two of these files disagree, or a request conflicts with them, say so instead of guessing.
+7. Don't edit files in `.opencode/agents/`, `.opencode/commands/` or `.claude/agents/` by hand when they come from
    `mamac/`; change the source there.
 <!-- mamac:end -->
 
@@ -33,6 +37,7 @@ More for this repository:
 | File or folder | What it holds |
 |---|---|
 | `docs/SPEC.md` | What v1 does, exactly. **The spec wins over any other file** |
+| `docs/FLOW.md` | What the user types, sees and gets. Read it before changing a skill or a message |
 | `docs/DECISIONS.md` | What was decided and why; append only |
 | `docs/FACTS.md` | Checked facts about Claude Code and OpenCode formats |
 | `docs/ROADMAP.md` | v2 to v4. Not to be built now |
@@ -64,4 +69,6 @@ More for this repository:
 - Tool formats change often: check the official docs before relying on one, and record it in `docs/FACTS.md` with the
   date.
 - Skills, agents and generated files come from `kit/`: change them there, then run `npm run env`.
+- Another Claude (Charles's planning chat) may edit the docs between sessions. At the start, run `git status` and
+  `git log -5`. If something changed that you didn't do, read the diff and tell Charles; don't undo it.
 - Ask before adding a dependency or writing outside this folder. Charles types every password, key and code himself.

@@ -17,7 +17,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "vitest run --dir test",
+    "test": "node scripts/test.mjs",
     "env": "node scripts/env.mjs"
   },
   "keywords": [

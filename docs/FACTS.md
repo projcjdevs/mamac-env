@@ -63,7 +63,8 @@ date. "Live" means seen working in a real session, which counts more than the do
 | `gray-matter` runs code in a file header marked `---js` | 2026-12-30 |
 | With Git's `autocrlf` on, a file's plain hash changes after a fresh download | 2026-12-30 |
 | A `.gitignore` line `bin/` also hides `web/bin/` | 2026-12-30 |
-| Vitest 5.1.2 passes our tests on a copy, with no security warnings | 2026-12-30 |
+| Vitest 5.1.2 passes our tests, with no security warnings | 2026-12-30 |
+| Vitest 5 finds no tests when a Windows terminal is in `c:\...` instead of `C:\...`, which VS Code often does. `scripts/test.mjs` starts it from the real spelling | 2026-12-30 |
 
 ## npm
 

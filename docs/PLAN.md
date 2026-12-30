@@ -20,7 +20,7 @@ moment to find out what feels wrong.
 
 The formats match the docs, but almost nothing has been tried live. Everything depends on this.
 
-- [ ] Update Vitest (approved; removes three security warnings in a tool only we use). Run all tests
+- [x] Update Vitest (approved; removes three security warnings in a tool only we use). Run all tests
 - [ ] Claude Code: a skill runs, an agent runs, reading a made-up `.env` is blocked, `git push` asks. Loading was already seen
 - [ ] OpenCode: loading, then the same four checks
 - [ ] Windows: which terminal each tool uses, and whether the command rules match there

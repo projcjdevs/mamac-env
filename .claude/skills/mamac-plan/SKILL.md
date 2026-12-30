@@ -52,4 +52,5 @@ before you drop or reorder anything.
 ## 4. Finish
 
 - Update `docs/STATUS.md`: "Next" is the first open task.
-- Show the milestones in under 15 lines and ask whether the order is right. Don't start building until the user says so.
+- Show the milestones in under 15 lines and ask whether the order is right.
+- **Stop there.** Write no code until the user says to build. "Go with that" or "make the plan" means the plan only.

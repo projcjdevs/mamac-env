@@ -110,3 +110,18 @@ Terminals on Windows:
 - **OpenCode** uses PowerShell, or Bash when it was started from Git Bash.
 
 Not tried: the question as a person sees it on screen, macOS and Linux, and other models.
+
+## Seen live in milestone 2
+
+2026-12-30, on Windows: Claude Code 2.1.358 with Sonnet, OpenCode with its free model. Practice projects with a made-up person.
+
+| What we saw | What we did about it |
+|---|---|
+| **Claude Code doesn't load `CLAUDE.md` or `AGENTS.md` in a new folder started without a screen (`claude -p`).** In this repo, which is trusted, it does. The likely cause is that nobody answered "do you trust this folder?"; the docs don't say | Trials in throwaway folders hand the same text over with `--append-system-prompt-file`. Check once in a trusted practice folder |
+| Without the rules loaded, "nah, forget it" in a new conversation was not saved, and the status was not read. With them, both happened every time (4 of 4) | The rules say it plainly: read the status before the first answer, save a dropped idea even in passing |
+| Learning existing code led to five or six questions, and a `NOTES.md` because an old rule asked for one | At most three questions in all, each with a suggested answer. No new files until a rule conflict is settled |
+| OpenCode's free model committed by itself, and built the app when only the plan was agreed | Ask before committing. A yes to a plan is not a yes to build |
+| "Create the app" also produced invented features | Stop at a starter that runs |
+| Two builders at once stayed in their own files, in both tools | Nothing to change |
+| The free model wrote its own suggestion down as the user's decision, and guessed "she" | Decided and Rejected hold only what the user said; "the user" or "they" |
+| OpenCode's free model has a usage limit, reached within one day of trials | Wait, or use a signed-in model for longer trials |

@@ -40,7 +40,7 @@ stop. If you aren't sure that something is decided, it goes under Open questions
 | "Hmm, that could be cool" | An open question |
 | "What about X or Y?" | Nothing yet, they are comparing |
 
-**Show every save** at the end of your reply, in one short line: `(saved: schedule PDF to calendar, one school first)`. They rely on it
+**Show every save** once, as the last line of your reply: `(saved: schedule PDF to calendar, one school first)`. They rely on it
 to notice a miss. Before testing and before they stop, list in two lines what is saved.
 
 ```markdown
@@ -63,7 +63,9 @@ to notice a miss. Before testing and before they stop, list in two lines what is
 
 - Rewrite it, don't add to it, and keep it under about 100 lines. Leave out empty sections.
 - Someone who never saw this conversation should be able to continue from it.
-- Keep the user's own words where they matter, and never write your suggestion down as their decision.
+- Keep the user's own words where they matter. Decided and Rejected hold only what the user said; your suggestions and warnings go under
+  Open questions.
+- Write "the user" or "they", not "he" or "she", unless the profile says otherwise.
 - The repository may be public: leave out personal details and private project names, or ask first.
 
 ## 4. Test, when they want it

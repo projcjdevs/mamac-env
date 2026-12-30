@@ -13,14 +13,14 @@ This repo's own environment is made that way (`npm run env`).
 
 ## Just done
 
-- The design review with Charles: decisions V1-39 to V1-73, and all documents rewritten
-- **Milestone 1 is done.** Tried live in both tools: skills, agents, rules, two agents at once, and test versions of both scripts. All work. Results in
-  `docs/FACTS.md`, "Seen live in milestone 1"
-- Vitest updated to 5.1.2
+- **Milestone 2, the part without Charles.** All four starts tried in both tools with a made-up person, and the skills improved after each
+  try. What we saw and changed: `docs/FACTS.md`, "Seen live in milestone 2". Open tasks are marked in `docs/PLAN.md`
+- New in the kit's rules, waiting for Charles's yes: the AI asks before it commits
 
 ## Next
 
-- Milestone 2, "Starting from you", when Charles says "start milestone 2". Its first three tasks need nothing from him. The rest needs a resume or a few sentences about Charles, a document, and some code to try
+- Finish in OpenCode when its free limit resets: test an idea, continue Claude Code's work, create an app with Next.js
+- With Charles: his two private files from his materials, then he tries the four starts himself in a practice folder outside this repo
 
 ## Watch out for
 

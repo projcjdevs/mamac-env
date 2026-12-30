@@ -10,7 +10,7 @@ Turn what the user has into a project overview that any AI tool can read later a
 - **A file, folder or link was named:** read it where it is; the user doesn't have to move it. In a folder, skim the names first and
   read what looks relevant. Skip secrets, dependencies, build output and very large files.
 - **There is code here and no overview yet:** read the README, the config files and the main parts of the code. Learn what it does, how it
-  runs and how it is tested. Then ask up to three questions that the code can't answer, such as who it is for and what comes next.
+  runs and how it is tested. Then ask what the code can't answer, such as who it is for and what comes next.
 - **Neither:** use `docs/IDEA.md` if there is one, and this conversation. If those say nothing about the project, look in
   `docs/context/`. If that is empty too, ask the user to describe it in their own words or point to a file, and stop.
 - Read the current `docs/PROJECT.md`.
@@ -40,8 +40,8 @@ Only outside the mamac-env block, and only when you know the answer:
 
 - **Commands** to run, test and lint, and conventions. Leave unknowns out. When setup takes more than a few commands, write it in
   `docs/SETUP.md` and point there.
-- **Older rules:** if the file has rules from before mamac-env, compare them with the block. Mention only real conflicts, and ask for each
-  which one wins. Keep everything else as it is.
+- **Older rules:** if the file has rules from before mamac-env, compare them with the block. Mention only real conflicts, and ask
+  which one wins. Until then, don't act on either side: no new files, no commits. Keep everything else as it is.
 
 Show the changes and wait for a yes when you change or remove a line the user wrote. Adding commands you verified needs no question; say
 it in your reply.
@@ -52,5 +52,8 @@ it in your reply.
   the project.
 - If the project came from `docs/IDEA.md`, set its stage to `planned` and leave the file as the record.
 - Update `docs/STATUS.md`.
-- Reply with the one-sentence description and the open questions (at most three, the ones that matter most).
+- Reply in under 20 lines: the one-sentence description, then your questions. **At most three questions in the whole reply**, counting
+  rule conflicts and the offer to keep a copy. Rule conflicts come first; the rest stays under Open questions.
+- Give each question the answer you would pick, so that "go with that" is enough. That accepts your answers, nothing more.
+- Call people by name or "they" unless the materials say otherwise.
 - If the user already said yes to a plan, go on with `mamac-plan`. If not, offer it. In existing code, plan only what comes next.

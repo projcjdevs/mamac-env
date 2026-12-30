@@ -42,14 +42,16 @@ connections yet.
       for existing code, "done when" and files per task in `PLAN.md`, `(saved: …)`
 - [x] Update the skills and agents: outside files, one step from idea to plan, settling an existing `AGENTS.md`, the team rules
 - [ ] Charles gets his two private files, drafted from his materials
-- [ ] Try **no idea**: does it feel like `FLOW.md`?
-- [ ] Try **a document** from outside the folder, including one written by someone else
-- [ ] Try **existing code**, with and without an `AGENTS.md` that disagrees
-- [ ] Try **"I know what I'm building"**, and once with no profile at all
+- [ ] Try **no idea**: does it feel like `FLOW.md`? _(tried with a made-up person in both tools; Charles still to try)_
+- [ ] Try **a document** from outside the folder, including one written by someone else _(same)_
+- [ ] Try **existing code**, with and without an `AGENTS.md` that disagrees _(same)_
+- [ ] Try **"I know what I'm building"**, and once with no profile at all _(same)_
 - [ ] Test an idea with the researcher and critic at once; check that they work from `docs/IDEA.md` alone
-- [ ] Two builders at once on tasks with different files; check that they stay in them
-- [ ] Create an app in a folder that already has mamac-env's files, with Vite and with Next.js
-- [ ] Stop halfway, say "continue" in the other tool, and see what is lost
+      _(done in Claude Code; OpenCode was cut off by its free limit)_
+- [x] Two builders at once on tasks with different files; check that they stay in them
+- [ ] Create an app in a folder that already has mamac-env's files, with Vite and with Next.js _(done: Next.js in Claude Code,
+      Vite in OpenCode. Left: Vite in Claude Code with someone there to approve the install, Next.js in OpenCode)_
+- [ ] Stop halfway, say "continue" in the other tool, and see what is lost _(OpenCode to Claude Code works; the other way is left)_
 - [ ] Improve the skills after each try; note what changed and why
 
 ## 3. The safe writer

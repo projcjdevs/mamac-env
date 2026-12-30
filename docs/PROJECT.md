@@ -4,61 +4,67 @@ _Model-Agnostic, Multi-Agent Coding environment. Short name: mamac, as in the `/
 
 ## What it is
 
-> **mamac-env is a model-agnostic, multi-agent coding environment that one command sets up, and it already knows you and
-> your past work. You never start from scratch, whatever AI tool you use.**
+> **mamac-env is an environment framework for you and your AI agents. It brings who you are, your ideas and your setup into
+> every project, and feels the same in Claude Code and OpenCode.**
 
-One command prepares a folder for AI-assisted development in Claude Code and OpenCode: structure, context files, skills,
-agents and safety rules that both tools share, added without overwriting anything. Then you open either tool and start, even
-without an idea: it knows who you are and what you've built, helps you find and test an idea, and turns it into a plan.
+You run one command in a project folder. It prepares the context, the skills, the agents and the safety rules for both tools,
+without replacing anything you had. Then you open either tool and start, from wherever you are: no idea, a document, existing
+code, or a clear picture in your head.
 
-It is an **environment** that agents work in. It is not an agent itself, and not a tool that controls agents.
+It is an **environment framework**. It is not an agent, a platform or a harness (a tool like Claude Code that runs the AI), and
+it is more than a package or a command.
 
 ## Who it is for
 
-Developers who start projects often, use more than one AI coding tool or might switch, and are tired of beginning from zero. It must work for any language: web apps, CLIs, Python, notebooks. It is not tailored to its author.
+Developers who start projects often, use more than one AI coding tool or might switch, and are tired of beginning from zero.
+It must work for any language: web apps, command line tools, Python, notebooks. It isn't tailored to its author.
 
-Charles (the author) is the first user: a student developer and Notion Campus Leader in the Philippines, on Windows, using
-Claude Code and OpenCode.
+Charles (the author) is the first user: a student developer and Notion Campus Leader, on Windows, using Claude Code and
+OpenCode.
 
 ## The problem: the same three things, again, for every project
 
-1. **Context.** You explain who you are, what you've built and what you're working on, in every project and every tool.
-2. **Ideation.** Ideas get worked out in a chat that knows nothing about you, and then the reasoning gets lost.
-3. **The framework.** Rules, skills, agents and settings are rebuilt each time, in two formats that drift apart.
+1. **Context.** You explain who you are, what you've built and what you like, in every project and every tool.
+2. **The idea.** It gets worked out in a chat that knows nothing about you, and then the reasoning is lost.
+3. **The setup.** Rules, skills, agents and settings are rebuilt each time, in two formats that drift apart.
 
-mamac-env prepares all three with one command.
+You always get all three. The only choices are Notion, agents and how strict safety is.
 
 ## What makes it different
 
-- **The start isn't empty.** Your profile and past projects are there before you have an idea.
-- **Ideas survive.** What you decide and reject is saved as you talk, and agents can test it because it is written down.
-- **The whole environment**, for both tools, from one source, without ever overwriting the user's work.
-- **Seamless switching.** The files are the handoff, kept current by a rule instead of a command to remember.
-- **Light and optional.** Agents, identity, Notion and safety can each be left out.
+- **It knows you.** Your background and past work come along to every project, and agents use them when they help.
+- **It feels the same in both tools.** Same context, rules, skills, agents, plan and status. Say "continue" in either one.
+- **Notion is the home of you.** One place holds the full version, and it grows as you work. mamac works best with Notion, and
+  works without it.
+- **Every start is equal.** Having no idea and having everything written down are both normal.
+- **Ideas survive.** What you decide and reject is saved as you talk, so agents can test it and any tool can continue.
 
 Similar tools, and what research says about setups like this: `context/landscape.md`.
 
 ## Principles
 
 1. Never lose the user's work.
-2. Simple first. If a feature needs explaining twice, it belongs in a later version.
-3. Everything beyond the core is optional and removable.
-4. Write once, generate for each tool.
-5. Every fact has one home. `AGENTS.md` points; it doesn't repeat.
-6. Any language, any framework.
-7. Use open standards: AGENTS.md, Agent Skills, MCP.
-8. Load little, open more when needed.
+2. The same environment, whichever tool is open. A feature that works in only one tool says so.
+3. Ask, don't assume. When something of the user's is in the way, show it and let them choose.
+4. Simple first. If a feature needs explaining twice, it belongs in a later version.
+5. Write once, generate for each tool.
+6. Every fact has one home. `AGENTS.md` points; it doesn't repeat.
+7. Load little, open more when needed.
+8. Any language, any framework.
+9. Use open standards: AGENTS.md, Agent Skills, MCP.
 
 ## Words
 
-- **Kit**: the defaults mamac-env ships (`kit/`).
-- **Blueprint**: a user's customized kit, reused across projects. Arrives in v2.
-- **Master**: the one source file for something generated into both tools, such as an agent.
+| Word | Meaning |
+|---|---|
+| Kit | The defaults mamac-env ships (`kit/`) |
+| Blueprint | A user's own version of the kit, reused across projects. Arrives in version 2 |
+| Master | The one source file for something generated into both tools, such as an agent |
+| Sync | Making both tools' versions from the masters again |
+| Lead | The main chat, when it hands work to agents |
+| Harness | The tool that runs the AI: Claude Code or OpenCode |
+| Profile | `mamac/IDENTITY.md` and `mamac/EXPERIENCE.md` together |
 
-## Stack
+## Where to go next
 
-Node 22+, plain JavaScript modules, no build step, npm. Details: `SPEC.md` section 11.
-
-## Status and plan
-
-`STATUS.md` for where things stand, `PLAN.md` for what's next, `ROADMAP.md` for later versions.
+`FLOW.md` for how it feels, `SPEC.md` for what it does, `STATUS.md` for where things stand, `PLAN.md` for what's next.

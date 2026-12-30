@@ -1,7 +1,7 @@
 # mamac-env
 
-A model-agnostic, multi-agent coding environment that one command sets up, and that already knows the user and their past
-work. This repository builds it, and uses its own environment while doing so.
+An environment framework for the user and their AI agents: it brings who they are, their ideas and their setup into every project, and
+feels the same in Claude Code and OpenCode. This repository builds it, and uses its own environment while doing so.
 
 <!-- mamac:start (managed by mamac-env; edits in this block are replaced on update) -->
 ## Where the context lives
@@ -36,13 +36,14 @@ More for this repository:
 
 | File or folder | What it holds |
 |---|---|
-| `docs/SPEC.md` | What v1 does, exactly. **The spec wins over any other file** |
+| `docs/SPEC.md` | What v1 does, exactly. **The spec wins over any other file.** Its parts: `docs/CLI.md`, `docs/NOTION.md`, `docs/TEAM.md`, `docs/SAFETY.md` |
+| `docs/ARCHITECTURE.md` | How the code is put together, and what state each part is in |
 | `docs/FLOW.md` | What the user types, sees and gets. Read it before changing a skill or a message |
 | `docs/DECISIONS.md` | What was decided and why; append only |
 | `docs/FACTS.md` | Checked facts about Claude Code and OpenCode formats |
 | `docs/ROADMAP.md` | v2 to v4. Not to be built now |
 | `kit/` | What mamac-env puts into users' projects: templates, skills, agents, safety levels, presets, models |
-| `src/core/` | Reading a project, one adapter per tool, the trait resolver |
+| `src/core/` | Reading a project, and one adapter per tool |
 | `archive/` | The earlier, heavier design. Ignore it unless you are asked about v3 |
 
 ## Commands
@@ -64,6 +65,8 @@ More for this repository:
 ## Project rules
 
 - The most important promise is to never lose the user's work. If a change puts that at risk, stop and say so.
+- The spec is ahead of the kit and the code until milestone 5. `docs/STATUS.md` says what is still missing.
+- This repository is public: keep personal details and private project names out of it.
 - Keep v1 small. An idea that isn't in the spec goes under Later in `docs/PLAN.md` or into `docs/ROADMAP.md`.
 - Changing the spec needs Charles's yes and a new line in `docs/DECISIONS.md`.
 - Tool formats change often: check the official docs before relying on one, and record it in `docs/FACTS.md` with the

@@ -35,6 +35,11 @@ Checked December 2026. Re-check before launch; this space moves monthly.
 - **ai-memory** (akitaonrails, MIT). Shared memory and handoffs for 20+ tools through a background service and hooks. Windows
   is experimental. https://ohmyopencodeslim.com/guides/ai-memory-coding-agents
 
+- **groundstack** (renzv-compsci, MIT, npm, v1.0.0). A skill pack for OpenCode first; Claude Code is best effort. It has project starters,
+  review agents, profiles that pick a small set of skills, and skills that question and research an idea. It calls itself "not a
+  framework". The docs we read mention no user profile, no Notion and no switching between tools.
+  https://github.com/renzv-compsci/groundstack
+
 ## What research says about context files
 
 - ETH Zurich (arXiv 2602.11988): AI-written context files made no significant difference to success and raised cost by 20% or
@@ -48,8 +53,10 @@ So: don't promise better code. Promise not starting over.
 
 ## What mamac-env does differently
 
-- **It starts from the person.** The tools above assume the project is already decided.
-- **It keeps the reasoning.** Idea, tests, decisions and plan are files that any tool can continue from.
+- **It starts from the person.** None of the tools above describes bringing in who you are and what you've built.
+- **It feels the same in both tools.** One source, and work continues in the other tool.
+- **Notion is the home of the user**, and it grows as they work.
+- **It keeps the reasoning.** Idea, tests, decisions and plan are files. Helping with ideas alone isn't special: groundstack does it too.
 - **It is the whole environment, and light.** Both tools' setup from one source, no background service, no boilerplate.
 
 Honest risks: one-command setup alone is not new, and both tools keep adding features. If ideation and handoff aren't

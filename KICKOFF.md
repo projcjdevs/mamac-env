@@ -1,6 +1,6 @@
 # Working on mamac-env with an AI
 
-## The next session (after the update of 30 December)
+## The next session: start building
 
 ```powershell
 cd $HOME\Documents\mamac-env
@@ -8,27 +8,25 @@ claude
 ```
 
 ```text
-The planning chat updated this repo since your last session. Start with git status and git log -5, then read the diff of the
-newest commit and docs/STATUS.md, docs/PROJECT.md, docs/FLOW.md and docs/PLAN.md.
+Start milestone 1.
 
-mamac-env is still an agentic coding environment. What's new is that one command should also take care of context and
-ideation, so I never start from scratch. docs/FLOW.md shows how that should feel.
+Begin with git status and git log -5, then read docs/STATUS.md, docs/SPEC.md and milestone 1 in docs/PLAN.md. The design is settled in
+the spec and in decisions V1-39 to V1-73, so don't reopen it. If something in it turns out to be impossible, show me and suggest a fix.
 
-1. Tell me in at most 10 lines what changed and what it means for the plan.
-2. If we worked out anything in our last session that isn't in these files, tell me now, and add it after my yes.
-3. Tell me what in docs/FLOW.md is confusing, slow or likely to fail, with your suggested fix. At most five points.
-4. Do what is left of milestone 1 with me. Tell me exactly what to type or click for the parts only I can see.
-5. Then do milestone 2 with me. Help me write mamac/identity.md and mamac/projects.md, and give me the exact steps to try
-   the ideation flow in a scratch folder outside this repo. No connections yet.
+1. Tell me in at most 10 lines what milestone 1 will show us and what you need from me.
+2. Do its tasks one at a time, in order. Tell me exactly what to type or click for the parts only I can see.
+3. Try the two scripts in a scratch folder outside this repo first, never with real passwords.
+4. Record what you saw in docs/FACTS.md, with the date. "The docs say so" and "I saw it work" are different things.
+5. When a result changes the spec, show me the change and wait for my yes.
 
-Use plain words; I'm still learning npm and CLI tooling. Commit each finished task. Stop and ask me for a spec change, a new
-dependency, anything else outside this folder, or something only I can do.
+Use plain words and explain a technical term the first time; I'm still learning npm and command line tools. Commit each finished task.
+Ask me before a new dependency, a push, or anything else outside this folder.
 ```
 
 ## Every session after that
 
-Open the folder in either tool and say **"continue"**. If you ever have to explain the project again, that's a bug in
-mamac-env: write it down, it's what the trials are for.
+Open the folder in either tool and say **"continue"**. If you ever have to explain the project again, that's a bug in mamac-env: write it
+down, it's what the trials are for.
 
 One tool at a time: finish or pause in one before you continue in the other.
 
@@ -37,8 +35,9 @@ One tool at a time: finish or pause in one before you continue in the other.
 | When | What |
 |---|---|
 | Now | Node 22+, git, Claude Code |
-| Milestone 1 | OpenCode, to check the second half |
-| Milestone 2 | A few lines about you and your projects, or a resume or portfolio to draft them from |
-| Milestone 6 | Your Notion, to try the optional skill. You sign in through the tool's own window |
-| Milestone 9 | One or two of your real projects for the trials, ideally one in Python |
+| Milestone 1 | OpenCode, signed in, for the second half |
+| Milestone 2 | A resume, a portfolio or a few sentences about you, and a document and some code to try the four starts |
+| Milestone 5 | A real project of yours, to use mamac-env on before we go on |
+| Milestone 6 | Your Notion. You sign in through your browser |
+| Milestone 9 | One or two more projects for the trials, ideally one in Python, and someone to share one with |
 | Milestone 10 | An npm account with two-factor sign-in |

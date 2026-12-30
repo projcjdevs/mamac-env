@@ -9,13 +9,22 @@ date. "Live" means seen working in a real session, which counts more than the do
 |---|---|---|---|
 | Reads `AGENTS.md` itself (v2.1.277+), but only when no `CLAUDE.md` or `CLAUDE.local.md` exists in the folder or above. With a `CLAUDE.md`, it needs `@AGENTS.md` in it. Some sessions can't read it directly | code.claude.com/docs/en/memory | 2026-12-29 | no |
 | Instruction files: target under 200 lines; imports don't reduce context cost | same | 2026-12-29 | — |
-| Skills: `.claude/skills/<name>/SKILL.md`, run as `/<name>`, `$ARGUMENTS`, `argument-hint`; all fields optional, `description` recommended | /docs/en/skills | 2026-12-29 | no |
-| Subagents: `.claude/agents/*.md` with `name`, `description`, `tools`, `model` (alias, full id or `inherit`), `maxTurns` | /docs/en/sub-agents | 2026-12-20 | no |
+| Skills: `.claude/skills/<name>/SKILL.md`, run as `/<name>`, `$ARGUMENTS`, `argument-hint`; all fields optional, `description` recommended | /docs/en/skills | 2026-12-29 | loads, 2026-12-30 |
+| Same name: a personal skill beats a project skill; your own skill can replace a built-in command. `/plan` and `/project` are built in | /docs/en/skills, /docs/en/commands | 2026-12-30 | no |
+| Subagents: `.claude/agents/*.md` with `name`, `description`, `tools`, `model` (`opus`, `sonnet`, `haiku`, `fable`, full id or `inherit`), `maxTurns`. Without `model`, normally the chat's model | /docs/en/sub-agents | 2026-12-30 | loads, 2026-12-30 |
+| Subagents run in the background by default, several at once; a permission question from one appears in the main chat | same | 2026-12-30 | no |
+| New or changed files in `.claude/agents/` are picked up without a restart | same | 2026-12-30 | no |
+| No documented command lists the available models | /docs/en/commands, /docs/en/sub-agents | 2026-12-30 | — |
 | Permissions: deny, then ask, then allow; first match decides, no exceptions to a deny | /docs/en/permissions | 2026-12-29 | no |
+| Rules from several settings files are combined, not replaced | /docs/en/settings | 2026-12-30 | no |
+| PowerShell has its own `PowerShell(...)` rules; `Bash(...)` rules don't cover it | /docs/en/permissions | 2026-12-30 | no |
+| `WebSearch` asks by default; `WebFetch` asks per website, except some documentation sites | same | 2026-12-30 | no |
+| Hooks: `PreToolUse` can deny an action. `Stop` can send the AI back (read in a summary of the page, so try it first) | /docs/en/hooks | 2026-12-30 | no |
 | `Bash(npm install *)` also matches the bare command; rules match text, so `git -C . push` slips past `git push *` | same | 2026-12-29 | no |
 | Read rules use gitignore patterns; a bare `Read(.env)` matches at any depth; a Read deny also covers `cat` and similar when the command can be analyzed | same | 2026-12-29 | no |
 | Default mode asks before most edits and commands | same | 2026-12-29 | — |
 | Notion: `.mcp.json` with `mcpServers.<name> = { type: "http", url }`; the user approves the server, then signs in through `/mcp` | /docs/en/mcp | 2026-12-29 | no |
+| `claude mcp login <name>` signs in from the terminal and opens a browser | `claude mcp login --help`, 2.1.358 | 2026-12-30 | help only |
 | On an OpenCode Go key, `ANTHROPIC_BASE_URL` points at opencode.ai and opus/sonnet/haiku are Go models | opencode.ai/docs/console/harnesses/claude-code | 2026-12-21 | no |
 
 ## OpenCode
@@ -26,10 +35,35 @@ date. "Live" means seen working in a real session, which counts more than the do
 | Reads skills from `.claude/skills`, `.opencode/skills`, `.agents/skills`; the ID is the folder name; the docs mention `@skill-id`, not `/skill-id` | /docs/skills | 2026-12-29 | no |
 | Commands: `.opencode/commands/*.md` with `description`; body is the prompt; `$ARGUMENTS` | /docs/commands | 2026-12-29 | no |
 | Agents: `.opencode/agents/*.md` with `description`, `mode`, `model` (`provider/model`), `permissions`, `steps`; a subagent without `model` uses the parent session's | /docs/agents | 2026-12-29 | no |
+| Subagents always run in the background and report to the parent. Several at once: not stated | /docs/agents | 2026-12-30 | no |
+| `opencode models` lists models. The docs don't mention it | run, 2.5.1 | 2026-12-30 | yes |
+| Plugins in `.opencode/plugins/` load by themselves and can deny an action. No event for "the AI is about to stop" is described | opencode.ai/docs/plugins | 2026-12-30 | no |
 | Permissions (V2): `permissions` array of `{ action, resource, effect }`; the **last** match wins; actions include `read`, `edit`, `shell`, `webfetch`, `websearch`, and `<server>_<tool>` for MCP | /docs/permissions | 2026-12-29 | no |
 | `*` also matches `/`; a trailing ` *` also matches the bare command | same | 2026-12-29 | no |
 | Agents start from "allow everything", with `.env` reads set to ask | same | 2026-12-29 | no |
-| Notion: `mcp.servers.<name> = { type: "remote", url }`; sign in with `/mcps` or `opencode mcp auth <name>` | /docs/mcp-servers | 2026-12-29 | no |
+| Notion: `mcp.servers.<name> = { type: "remote", url }`; sign in with `/mcps` or `opencode mcp auth <name>` | /docs/mcp-servers | 2026-12-29 | help only |
+
+## Notion
+
+| Fact | Source | Checked |
+|---|---|---|
+| The hosted MCP server (`https://mcp.notion.com/mcp`) can create pages and databases, and works on every plan | developers.notion.com/docs/get-started-with-mcp | 2026-12-30 |
+
+## Tools that create apps
+
+| Fact | Source | Checked |
+|---|---|---|
+| `create-vite` treats a folder with anything but `.git` as not empty, and offers "Remove existing files and continue", which deletes everything except `.git`. `--overwrite` does it without asking | its source on GitHub | 2026-12-30 |
+| `create-next-app` accepts `.claude`, `docs`, `.gitignore` and a few others, and refuses to run with other files, such as `AGENTS.md` or `mamac/` | its source on GitHub | 2026-12-30 |
+
+## Our own code, tried on Windows
+
+| Fact | Checked |
+|---|---|
+| `gray-matter` runs code in a file header marked `---js` | 2026-12-30 |
+| With Git's `autocrlf` on, a file's plain hash changes after a fresh download | 2026-12-30 |
+| A `.gitignore` line `bin/` also hides `web/bin/` | 2026-12-30 |
+| Vitest 5.1.2 passes our tests on a copy, with no security warnings | 2026-12-30 |
 
 ## npm
 
@@ -42,3 +76,4 @@ date. "Live" means seen working in a real session, which counts more than the do
 
 - Which shell tool each harness uses on Windows, and whether the command rules match it.
 - Whether the value OpenCode matches for `read` is relative or absolute. The adapter emits both forms.
+- Whether OpenCode can send the AI back when it wants to stop, and whether it runs several agents at once.

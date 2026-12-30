@@ -1,7 +1,7 @@
 {
   "name": "mamac-env",
   "version": "0.1.0",
-  "description": "One command sets up a coding environment for Claude Code and OpenCode that already knows you and your past work.",
+  "description": "An environment framework for you and your AI agents. The same context, rules, skills and agents in Claude Code and OpenCode.",
   "type": "module",
   "bin": {
     "mamac-env": "cli/index.mjs"

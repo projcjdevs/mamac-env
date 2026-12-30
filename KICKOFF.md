@@ -8,15 +8,17 @@ claude
 ```
 
 ```text
-Start milestone 1.
+Start milestone 2.
 
-Begin with git status and git log -5, then read docs/STATUS.md, docs/SPEC.md and milestone 1 in docs/PLAN.md. The design is settled in
-the spec and in decisions V1-39 to V1-73, so don't reopen it. If something in it turns out to be impossible, show me and suggest a fix.
+Begin with git status and git log -5, then read docs/STATUS.md, docs/SPEC.md, docs/FLOW.md and milestone 2 in docs/PLAN.md. The design is
+settled in the spec and in decisions V1-39 to V1-77, so don't reopen it. If something in it turns out to be impossible, show me and
+suggest a fix.
 
-1. Tell me in at most 10 lines what milestone 1 will show us and what you need from me.
-2. Do its tasks one at a time, in order. Tell me exactly what to type or click for the parts only I can see.
-3. Try the two scripts in a scratch folder outside this repo first, never with real passwords.
-4. Record what you saw in docs/FACTS.md, with the date. "The docs say so" and "I saw it work" are different things.
+1. First bring the kit in line with the spec. That needs nothing from me.
+2. Then help me write mamac/IDENTITY.md and mamac/EXPERIENCE.md from what I give you. They are private: never commit them.
+3. Try the four ways to start with me, one at a time, in a scratch folder outside this repo. Tell me exactly what to type, and ask me how
+   it felt.
+4. Improve the skills after each try, and note what changed and why.
 5. When a result changes the spec, show me the change and wait for my yes.
 
 Use plain words and explain a technical term the first time; I'm still learning npm and command line tools. Commit each finished task.
@@ -35,7 +37,6 @@ One tool at a time: finish or pause in one before you continue in the other.
 | When | What |
 |---|---|
 | Now | Node 22+, git, Claude Code |
-| Milestone 1 | OpenCode, signed in, for the second half |
 | Milestone 2 | A resume, a portfolio or a few sentences about you, and a document and some code to try the four starts |
 | Milestone 5 | A real project of yours, to use mamac-env on before we go on |
 | Milestone 6 | Your Notion. You sign in through your browser |

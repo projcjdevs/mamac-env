@@ -141,3 +141,12 @@ Made while writing (Charles can overrule):
 | V1-71 | `CLI.md`, `NOTION.md`, `TEAM.md` and `SAFETY.md` are parts of the spec | Detail without one very long file, and each fact in one place |
 | V1-72 | The scripts live in `mamac/scripts/`. If one fails, it says so and the work continues | They must never lock the user out |
 | V1-73 | Files that many tasks need, such as `package.json`, count as shared, so those tasks take turns | The most likely clash between two builders |
+
+### After milestone 1, agreed with Charles
+
+| ID | Decision | Why |
+|---|---|---|
+| V1-74 | The guard script is always on with Basic and Strict. Sharpens V1-63 | Seen: OpenCode's rules don't stop `cat .env` in the terminal |
+| V1-75 | The scripts catch their own errors. Sharpens V1-72 | Seen: in OpenCode, an error inside the guard blocks the action |
+| V1-76 | PowerShell rules are written for both tools. Extends V1-62 | Seen: OpenCode uses PowerShell on Windows too |
+| V1-77 | OpenCode runs the scripts through `.opencode/plugins/mamac.js`; Claude Code runs them as hooks | Seen working in both |

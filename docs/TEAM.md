@@ -55,8 +55,7 @@ The planner writes which files each task touches. The lead uses that to say what
 - More agents at once use up a plan's limits faster.
 - Staying in its own files is an instruction in v1, so an agent can stray. The reviewer checks for it. In version 3, each agent gets its
   own copy of the project.
-- Claude Code's documentation says agents can run at the same time. OpenCode's doesn't say whether several can. We test it in milestone 1,
-  and if they can't, they take turns there.
+- Two agents at once were seen working in both tools. More than two weren't tried.
 
 With agents off, the main AI does the same steps itself, one after another.
 

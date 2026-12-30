@@ -55,13 +55,14 @@ mamac/
 .claude/settings.json    permissions and scripts, merged
 .opencode/commands/      one small command per skill
 .opencode/agents/        generated from mamac/agents                 (only with agents)
+.opencode/plugins/       mamac.js, which runs the two scripts        (unless safety is off)
 opencode.jsonc           permissions and Notion, merged
 .mcp.json                Notion, merged                              (only with Notion)
 .gitignore               a few lines added
 ```
 
 `docs/` is the project's own content. `mamac/` is mamac-env's settings. `.claude/` and `.opencode/` keep the names the tools
-require. How the scripts are connected to OpenCode is settled in milestone 1.
+require.
 
 **Tasks belong in `PLAN.md`, not in `PROJECT.md`.** Every task says when it counts as done, and updating `STATUS.md` is part of
 finishing one.
@@ -82,7 +83,7 @@ The most important promise. Every write goes through one module, the safe writer
 | `.claude/settings.json`, `.mcp.json`, `opencode.json(c)` | Create | Merge: add missing entries, keep every existing value and comment |
 | `mamac/config.json` | Create | Changes only when the user changes an answer |
 | `mamac/safety.json` | Create | Never replaced. New rules from an update are suggested |
-| `mamac/agents/*.md`, `mamac/scripts/*`, generated skills, agents and commands | Create | Replace only if the user hasn't edited it; otherwise keep theirs and say so |
+| `mamac/agents/*.md`, `mamac/scripts/*`, generated skills, agents, commands and the plugin | Create | Replace only if the user hasn't edited it; otherwise keep theirs and say so |
 
 ### How it writes
 
@@ -200,8 +201,6 @@ It changes nothing. Exit code 1 only for real problems.
 
 | Question | When |
 |---|---|
-| Can the status script send the AI back in OpenCode? How does each tool run the two scripts? | Milestone 1 |
-| Can OpenCode run several agents at once? | Milestone 1 |
 | What happens when a friend's tool doesn't have the model chosen for an agent? | Milestone 4 |
 | Do both tools' sign-in commands work right after setup adds Notion? | Milestone 6 |
 | Does Notion's own memory feature with its "About" page fit better than a page of our own? | Milestone 6 |

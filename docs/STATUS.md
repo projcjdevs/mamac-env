@@ -14,14 +14,13 @@ This repo's own environment is made that way (`npm run env`).
 ## Just done
 
 - The design review with Charles: decisions V1-39 to V1-73, and all documents rewritten
-- Milestone 1, tried live in both tools: skills, agents, rules, two agents at once, and test versions of both scripts. All work. Results in
+- **Milestone 1 is done.** Tried live in both tools: skills, agents, rules, two agents at once, and test versions of both scripts. All work. Results in
   `docs/FACTS.md`, "Seen live in milestone 1"
 - Vitest updated to 5.1.2
 
 ## Next
 
-- Charles's yes to small spec changes that milestone 1 showed (SAFETY, TEAM, SPEC sections 2 and 10)
-- Then milestone 2, "Starting from you". It needs a resume or a few sentences about Charles, a document, and some code to try
+- Milestone 2, "Starting from you", when Charles says "start milestone 2". Its first three tasks need nothing from him. The rest needs a resume or a few sentences about Charles, a document, and some code to try
 
 ## Watch out for
 

@@ -14,7 +14,7 @@ moment to find out what feels wrong.
 - [x] This repo runs on its own environment (`npm run env` regenerates it from `kit/`)
 - [x] Design reviewed with Charles, step by step (V1-39 to V1-70)
 
-## 1. See it work in both tools
+## 1. See it work in both tools (done)
 
 **Done when:** rules, skills, agents and blocking are checked live in each tool, and we know how the two scripts can work.
 
@@ -28,7 +28,7 @@ The formats match the docs, but almost nothing has been tried live. Everything d
 - [x] Try the **guard script** in each tool: can it block an action, and what happens when the script fails?
 - [x] Run two agents at once in each tool
 - [x] Record results in `FACTS.md`
-- [ ] Adjust the spec where reality differs (waiting for Charles's yes)
+- [x] Adjust the spec where reality differs (V1-74 to V1-77)
 
 ## 2. Starting from you
 
@@ -74,7 +74,7 @@ connections yet.
 - [ ] Agents made directly in one tool: the original stays, the other tool gets a copy
 - [ ] Safety: PowerShell rules, other spellings, missing password files, the customize list
 - [ ] Rules that clash: find them, keep mine / bring mine in / use mamac's with a backup
-- [ ] The status script and the guard script, in the form milestone 1 showed to work
+- [ ] The status script and the guard script, in the form milestone 1 showed to work; both catch their own errors
 - [ ] `/mamac-rules` changes one place, then runs sync
 
 ## 5. `npx mamac-env`

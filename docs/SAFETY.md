@@ -34,10 +34,14 @@ and `secrets/`. `.env.example` stays readable, because it has names and no passw
 They are listed one by one because Claude Code's deny rules can't say "except". The guard script can, so it also covers names that
 aren't listed.
 
+**The rules alone aren't enough.** In OpenCode they stop the AI from opening a password file, but not from printing it in the terminal
+(`cat .env`). So the guard script is always on with Basic and Strict.
+
 ### The same command in other words
 
 Rules compare text. `rm -rf`, `rm -fr` and `Remove-Item -Recurse` all delete a folder, and a rule for one doesn't match the others. So the
-kit lists the common spellings, and writes them for both of Claude Code's terminals on Windows, Bash and PowerShell.
+kit lists the common spellings, for Bash and for PowerShell, in both tools. On Windows, Claude Code offers the AI both terminals, and
+OpenCode uses PowerShell unless it was started from Git Bash.
 
 ## When a project already has rules
 
@@ -60,10 +64,11 @@ A script does the same thing every time, while an AI can forget a sentence. Vers
 | **Status** | The AI wants to stop | If project files changed and `docs/STATUS.md` didn't, send it back **once** to update it |
 | **Guard** | Before an action | Block the few things that must never happen: reading password files, and emptying the folder while creating an app |
 
-**Both are tested in each tool before they are built.** The documentation of both tools describes how to block an action. Sending the AI
-back is described for Claude Code, and not mentioned for OpenCode. If it can't work there, the written rule stays and `doctor` warns.
+Test versions of both worked in both tools (`FACTS.md`, "Seen live in milestone 1"). Claude Code runs them as hooks from
+`.claude/settings.json`. OpenCode runs them through one plugin file, `.opencode/plugins/mamac.js`.
 
-If a script itself fails, it says so and lets the work continue. It must never lock the user out.
+If a script itself fails, it says so and lets the work continue. It must never lock the user out. **So the scripts catch their own
+errors:** in OpenCode, an error during a check blocks the AI's action.
 
 ## What this can't do
 

@@ -150,3 +150,9 @@ Made while writing (Charles can overrule):
 | V1-75 | The scripts catch their own errors. Sharpens V1-72 | Seen: in OpenCode, an error inside the guard blocks the action |
 | V1-76 | PowerShell rules are written for both tools. Extends V1-62 | Seen: OpenCode uses PowerShell on Windows too |
 | V1-77 | OpenCode runs the scripts through `.opencode/plugins/mamac.js`; Claude Code runs them as hooks | Seen working in both |
+
+### During milestone 2, agreed with Charles
+
+| ID | Decision | Why |
+|---|---|---|
+| V1-78 | The AI asks before it commits. It is a working rule in `AGENTS.md`, not a permission setting | Seen: a model committed by itself during a trial. What goes into git is the user's choice |

@@ -124,4 +124,6 @@ Not tried: the question as a person sees it on screen, macOS and Linux, and othe
 | "Create the app" also produced invented features | Stop at a starter that runs |
 | Two builders at once stayed in their own files, in both tools | Nothing to change |
 | The free model wrote its own suggestion down as the user's decision, and guessed "she" | Decided and Rejected hold only what the user said; "the user" or "they" |
+| "Continue" in the other tool picked up the work both ways. The plan was written but "build" not said: Claude Code built at once. OpenCode wanted to ask first, couldn't without a screen, then built and said so | Check with a person there |
+| `next dev` (Next.js 16) adds its own marked rules to `AGENTS.md`. Our block stayed as it was | Remember it when setup and `doctor` learn to read `AGENTS.md` (milestones 3 and 8) |
 | OpenCode's free model has a usage limit, reached within one day of trials | Wait, or use a signed-in model for longer trials |

@@ -25,6 +25,7 @@ Browse the web          allow  [ask]  deny
 - mamac-env never makes a tool less careful by itself. Only the user can, by picking allow.
 - Risky commands always come back to the user, unless they chose otherwise.
 - `mamac/safety.json` is the one place. Sync translates it for both tools.
+- The AI also asks before it commits. That is a working rule in `AGENTS.md`, the same at every level, and not one of these settings.
 
 ### Password files
 

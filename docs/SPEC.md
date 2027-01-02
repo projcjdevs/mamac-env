@@ -119,7 +119,8 @@ Both tools load it in every session, so it stays short: aim for 60 lines, and `d
 out from the code (commands, conventions, rules) and says which file holds the rest. It names those files without importing them,
 because imported files load every time and cost the same as one long file.
 
-- **mamac-env's block:** the map and the working rules.
+- **mamac-env's block:** the map and the working rules. The first rule is "brief, ask, then act": the AI says what it will do and why
+  before it changes anything, and asks when a choice is the user's.
 - **Outside the block:** commands, conventions and project rules. They belong to the user and are changed by `/mamac-rules`.
 
 ### The status rule

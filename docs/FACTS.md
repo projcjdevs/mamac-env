@@ -127,3 +127,4 @@ Not tried: the question as a person sees it on screen, macOS and Linux, and othe
 | "Continue" in the other tool picked up the work both ways. The plan was written but "build" not said: Claude Code built at once. OpenCode wanted to ask first, couldn't without a screen, then built and said so | Check with a person there |
 | `next dev` (Next.js 16) adds its own marked rules to `AGENTS.md`. Our block stayed as it was | Remember it when setup and `doctor` learn to read `AGENTS.md` (milestones 3 and 8) |
 | OpenCode's free model has a usage limit, reached within one day of trials | Wait, or use a signed-in model for longer trials |
+| 2027-01-02, with the "brief, ask, then act" rule: asked for a new feature, both tools explained the plan, asked with suggestions, and changed nothing. Asked for a tiny edit, both just made it. One run each | Keep the rule as worded (V1-79); see how it feels to a person |

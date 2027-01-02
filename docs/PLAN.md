@@ -147,3 +147,5 @@ connections yet.
 ## Later
 
 Ideas that aren't in the spec go here or into `ROADMAP.md`.
+
+- A choice for how much the AI briefs before it acts, for people who want less of it. Now everyone gets "brief, ask, then act" (V1-79)

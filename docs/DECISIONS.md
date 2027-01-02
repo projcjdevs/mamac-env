@@ -156,3 +156,4 @@ Made while writing (Charles can overrule):
 | ID | Decision | Why |
 |---|---|---|
 | V1-78 | The AI asks before it commits. It is a working rule in `AGENTS.md`, not a permission setting | Seen: a model committed by itself during a trial. What goes into git is the user's choice |
+| V1-79 | "Brief, ask, then act" is the first working rule for everyone: say what will be done and why before changing anything, ask when a choice is the user's, one line for tiny changes | Working with an AI should be a conversation. Most annoying in practice: AIs that assume the user knows, or act without asking |

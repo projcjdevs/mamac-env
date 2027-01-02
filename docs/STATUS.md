@@ -2,7 +2,7 @@
 
 _Rewrite this file, don't add to it. Under 40 lines. Whoever reads it next knows nothing else._
 
-**Updated:** 2027-01-01, by Claude Code with Charles
+**Updated:** 2027-01-02, by Claude Code with Charles
 
 ## Now
 
@@ -15,7 +15,8 @@ This repo's own environment is made that way (`npm run env`).
 
 - **Milestone 2, the part without Charles.** All four starts tried in both tools with a made-up person, and the skills improved after each
   try. What we saw and changed: `docs/FACTS.md`, "Seen live in milestone 2". Open tasks are marked in `docs/PLAN.md`
-- Decided: the AI asks before it commits (V1-78)
+- Decided: the AI asks before it commits (V1-78), and "brief, ask, then act" is the first working rule for everyone (V1-79). The rule is in
+  the kit, this repo and the practice projects
 - A practice folder outside this repo is ready, with one project per start. The existing-code one is a copy of a real project
 - Charles's two private files are written, checked by him, and in this repo and every practice project, never in git
 
@@ -23,8 +24,7 @@ This repo's own environment is made that way (`npm run env`).
 
 - Two trials are left: researcher and critic at once in OpenCode with a signed-in model, and a Vite app in Claude Code with Charles there to approve the install
 - Charles is trying the four starts himself; fix what he says feels off
-- To settle with him after that: he wants sessions where the AI briefs the user before acting and asks instead of assuming. The rules cover
-  asking, but have no line yet about briefing first
+- His tries also show whether the briefing rule is right, too little or too much. Making it a choice is under Later in the plan
 
 ## Watch out for
 
